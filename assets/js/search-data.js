@@ -72,15 +72,26 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-香港影像集-從啟德機場到城市街角",
+            },{id: "post-sparse-table-稀疏表",
         
-          title: "香港影像集：從啟德機場到城市街角",
+          title: "Sparse Table（稀疏表）",
         
-        description: "九張攝於 1987–2024 年間的香港照片，沿著維港、啟德機場與街景，回望近四十年的城市片段。",
+        description: "稀疏表的 Python 模板：區間最大值查詢與區間和查詢。",
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/blog/2026/hong-kong-gallery/";
+            window.location.href = "/blog/2026/sparse-table/";
+          
+        },
+      },{id: "post-九廣到東鐵-香港鐵路歷史地圖",
+        
+          title: "九廣到東鐵：香港鐵路歷史地圖",
+        
+        description: "從1910年九廣鐵路英段到今日東鐵，探索沙頭角、和合石支線、車站字樣與香港機場的變遷。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/hong-kong-east-rail-map/";
           
         },
       },{id: "post-logtrick",
