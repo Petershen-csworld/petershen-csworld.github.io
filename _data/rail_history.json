@@ -1,0 +1,873 @@
+{
+  "stations": [
+    {
+      "id": "KOW",
+      "zh": "九龍（尖沙咀）",
+      "en": "Kowloon · Tsim Sha Tsui",
+      "lon": 114.1692,
+      "lat": 22.2935,
+      "start": "1910-10-01",
+      "end": "1975-11-30",
+      "dx": -22,
+      "dy": 22,
+      "note": "英段的最初南端總站。1910年使用臨時站，永久站於1916年全面啟用；1975年由紅磡新總站取代。",
+      "source": "kcr",
+      "photo": null,
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "HU0",
+      "zh": "紅磡（舊站）",
+      "en": "Hung Hom · former station",
+      "lon": 114.179,
+      "lat": 22.309,
+      "start": "1910-10-01",
+      "end": "1921-01-01",
+      "dx": 25,
+      "dy": 10,
+      "note": "通車時的七站之一，並非1975年啟用的紅磡總站。史料記載營運至1921年，圖中位置為概略示意。",
+      "source": "kcr",
+      "photo": null,
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "MKK",
+      "zh": "旺角東",
+      "en": "Mong Kok East",
+      "lon": 114.1727,
+      "lat": 22.3223,
+      "start": "1910-10-01",
+      "end": "",
+      "dx": -22,
+      "dy": -1,
+      "note": "原稱油蔴地，1969年改稱旺角；2007年營運合併時改為旺角東。",
+      "source": "modern",
+      "photo": "9971001",
+      "group": "main",
+      "names": [
+        ["1910-10-01", "油蔴地", "Yaumati"],
+        ["1969-01-01", "旺角", "Mong Kok"],
+        ["2007-12-02", "旺角東", "Mong Kok East"]
+      ]
+    },
+    {
+      "id": "SHT",
+      "zh": "沙田",
+      "en": "Sha Tin",
+      "lon": 114.187,
+      "lat": 22.382,
+      "start": "1910-10-01",
+      "end": "",
+      "dx": 24,
+      "dy": 12,
+      "note": "1910年已設站。1982年首階段電氣化服務以沙田為北端。",
+      "source": "kcr",
+      "photo": "108539458",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "TPK",
+      "zh": "大埔滘",
+      "en": "Tai Po Kau",
+      "lon": 114.184,
+      "lat": 22.435,
+      "start": "1910-10-01",
+      "end": "1983-05-02",
+      "dx": 30,
+      "dy": 14,
+      "note": "早期稱大埔站，靠近海岸及碼頭；1983年電氣化第二階段開通時停用。位置為舊站概略位置。",
+      "source": "kcr",
+      "photo": null,
+      "group": "main",
+      "names": [
+        ["1910-10-01", "大埔（大埔滘）", "Tai Po"],
+        ["1966-01-01", "大埔滘", "Tai Po Kau"]
+      ]
+    },
+    {
+      "id": "OTP",
+      "zh": "大埔墟（舊站）",
+      "en": "Tai Po Market · old station",
+      "lon": 114.1647,
+      "lat": 22.4473,
+      "start": "1910-10-01",
+      "end": "1983-05-02",
+      "dx": -25,
+      "dy": -4,
+      "note": "1910年初為旗站，1913年建成中式站舍。1983年由南面新站取代；舊址成為香港鐵路博物館。",
+      "source": "kcr",
+      "photo": null,
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "FAN",
+      "zh": "粉嶺",
+      "en": "Fanling",
+      "lon": 114.1385,
+      "lat": 22.4922,
+      "start": "1910-10-01",
+      "end": "",
+      "dx": 26,
+      "dy": 10,
+      "note": "1910年通車站。沙頭角窄軌支線從此向東北分出；和合石支線則在粉嶺以南的主線分岔。",
+      "source": "kcr",
+      "photo": "54697011",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "SHS",
+      "zh": "上水",
+      "en": "Sheung Shui",
+      "lon": 114.1279,
+      "lat": 22.5012,
+      "start": "1913-01-01",
+      "end": "",
+      "dx": -24,
+      "dy": 20,
+      "note": "1913年增設停靠站。現時北行列車分往羅湖及落馬洲。",
+      "source": "kcr",
+      "photo": "27039873",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "LOW",
+      "zh": "羅湖",
+      "en": "Lo Wu",
+      "lon": 114.1133,
+      "lat": 22.5283,
+      "start": "1949-10-14",
+      "end": "",
+      "dx": 24,
+      "dy": -12,
+      "note": "鐵路自1910年已到羅湖邊界；1949年增設為需在邊界轉接的終點站。早期地圖以邊界端點表示，不倒填成1910年的客運站。",
+      "source": "kcr",
+      "photo": "118387945",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "UNI",
+      "zh": "大學",
+      "en": "University",
+      "lon": 114.2101,
+      "lat": 22.4134,
+      "start": "1956-09-24",
+      "end": "",
+      "dx": 26,
+      "dy": -13,
+      "note": "1956年以馬料水站之名啟用。依中大當年校刊，1967年1月1日正式改稱大學站。",
+      "source": "cuhk",
+      "photo": "10682019",
+      "group": "main",
+      "names": [
+        ["1956-09-24", "馬料水", "Ma Liu Shui"],
+        ["1967-01-01", "大學", "University"]
+      ]
+    },
+    {
+      "id": "HUH",
+      "zh": "紅磡",
+      "en": "Hung Hom",
+      "lon": 114.1816,
+      "lat": 22.3028,
+      "start": "1975-11-30",
+      "end": "",
+      "dx": 26,
+      "dy": -6,
+      "note": "1975年啟用的新九龍總站，1998年改稱紅磡。2009年東鐵南端回到此站，2022年再延伸過海。",
+      "source": "huh",
+      "photo": "4900568",
+      "group": "main",
+      "names": [
+        ["1975-11-30", "九龍（紅磡）", "Kowloon · Hung Hom"],
+        ["1998-06-22", "紅磡", "Hung Hom"]
+      ]
+    },
+    {
+      "id": "RAC",
+      "zh": "馬場",
+      "en": "Racecourse",
+      "lon": 114.2031,
+      "lat": 22.4003,
+      "start": "1978-10-07",
+      "end": "",
+      "dx": 30,
+      "dy": 6,
+      "note": "1978年隨沙田馬場投入服務。屬特殊服務支線，並非所有列車停靠。",
+      "source": "kcr",
+      "photo": "118387943",
+      "group": "race",
+      "names": []
+    },
+    {
+      "id": "KOT",
+      "zh": "九龍塘",
+      "en": "Kowloon Tong",
+      "lon": 114.1797,
+      "lat": 22.3371,
+      "start": "1982-05-06",
+      "end": "",
+      "dx": 24,
+      "dy": 1,
+      "note": "1982年首階段電氣化時增設，接駁地鐵觀塘綫。照片為站內標準站名字樣，並非毛筆書法。",
+      "source": "kcr",
+      "photo": "366052",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "TAW",
+      "zh": "大圍",
+      "en": "Tai Wai",
+      "lon": 114.1789,
+      "lat": 22.3727,
+      "start": "1983-08-15",
+      "end": "",
+      "dx": -24,
+      "dy": 3,
+      "note": "1983年先設臨時站，後建永久站。2004年起可接駁馬鞍山鐵路，現接駁屯馬綫。",
+      "source": "modern",
+      "photo": "85723328",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "TAP",
+      "zh": "大埔墟",
+      "en": "Tai Po Market",
+      "lon": 114.1704,
+      "lat": 22.4446,
+      "start": "1983-05-02",
+      "end": "",
+      "dx": 28,
+      "dy": 6,
+      "note": "1983年啟用的新站，位置在舊大埔墟站以南。照片保留實際站內指示牌字樣。",
+      "source": "kcr",
+      "photo": "4356240",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "FOT",
+      "zh": "火炭",
+      "en": "Fo Tan",
+      "lon": 114.1932,
+      "lat": 22.3953,
+      "start": "1985-02-15",
+      "end": "",
+      "dx": -25,
+      "dy": -5,
+      "note": "1985年增設，晚於全線電氣化；普通列車經火炭，部分特殊服務改經馬場支線。",
+      "source": "fo",
+      "photo": "9970970",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "TWO",
+      "zh": "太和",
+      "en": "Tai Wo",
+      "lon": 114.1613,
+      "lat": 22.4509,
+      "start": "1989-05-09",
+      "end": "",
+      "dx": -25,
+      "dy": -5,
+      "note": "1989年加入大埔區的車站網絡，位於大埔墟與粉嶺之間。",
+      "source": "modern",
+      "photo": "4604839",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "ETS",
+      "zh": "尖東",
+      "en": "East Tsim Sha Tsui",
+      "lon": 114.1738,
+      "lat": 22.2955,
+      "start": "2004-10-24",
+      "end": "2009-08-16",
+      "dx": -24,
+      "dy": 19,
+      "note": "2004–2009年是東鐵南端站。2009年改屬西鐵，現屬屯馬綫；從本圖東鐵路線消失並不表示車站停用。",
+      "source": "tst",
+      "photo": null,
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "LMC",
+      "zh": "落馬洲",
+      "en": "Lok Ma Chau",
+      "lon": 114.0656,
+      "lat": 22.5149,
+      "start": "2007-08-15",
+      "end": "",
+      "dx": -24,
+      "dy": -16,
+      "note": "2007年8月支線開通，早於同年12月營運合併；因此會先在九廣品牌的地圖上出現。",
+      "source": "kcr",
+      "photo": null,
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "EXC",
+      "zh": "會展",
+      "en": "Exhibition Centre",
+      "lon": 114.1755,
+      "lat": 22.2822,
+      "start": "2022-05-15",
+      "end": "",
+      "dx": 28,
+      "dy": 18,
+      "note": "2022年東鐵綫過海段的新車站，位於灣仔北。",
+      "source": "cross",
+      "photo": "118019888",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "ADM",
+      "zh": "金鐘",
+      "en": "Admiralty",
+      "lon": 114.1651,
+      "lat": 22.2794,
+      "start": "2022-05-15",
+      "end": "",
+      "dx": -24,
+      "dy": 33,
+      "note": "金鐘地鐵站早於1979年已啟用；本圖以2022年加入東鐵綫為出現時間。",
+      "source": "cross",
+      "photo": "140616401",
+      "group": "main",
+      "names": []
+    },
+    {
+      "id": "WHS",
+      "zh": "和合石",
+      "en": "Wo Hop Shek",
+      "lon": 114.142,
+      "lat": 22.4774,
+      "start": "1950-09-11",
+      "end": "1983-04-11",
+      "dx": -35,
+      "dy": 10,
+      "note": "服務和合石墳場，曾運送棺木及在清明、重陽運送掃墓乘客。最後一次清明服務在1983年4月10日；支線在粉嶺以南向南分岔，不通往沙頭角。",
+      "source": "whs",
+      "photo": null,
+      "group": "whs",
+      "names": []
+    },
+    {
+      "id": "LYT",
+      "zh": "龍躍頭",
+      "en": "Lung Yeuk Tau",
+      "lon": 114.15,
+      "lat": 22.5025,
+      "start": "1912-04-01",
+      "end": "1928-04-01",
+      "dx": -30,
+      "dy": -12,
+      "note": "沙頭角窄軌支線的主要站點。圖中位置為依史料整理的概略位置。",
+      "source": "stk",
+      "photo": null,
+      "group": "stk",
+      "names": []
+    },
+    {
+      "id": "HLG",
+      "zh": "孔嶺",
+      "en": "Hung Leng",
+      "lon": 114.164532,
+      "lat": 22.51175,
+      "start": "1912-04-01",
+      "end": "1928-04-01",
+      "dx": 17,
+      "dy": 23,
+      "note": "沙頭角窄軌支線的主要站點。現存舊站建築；歷史文獻亦見「洪嶺」。",
+      "source": "stk",
+      "photo": null,
+      "group": "stk",
+      "names": []
+    },
+    {
+      "id": "WOH",
+      "zh": "禾坑",
+      "en": "Wo Hang",
+      "lon": 114.194823,
+      "lat": 22.528817,
+      "start": "1912-04-01",
+      "end": "1928-04-01",
+      "dx": -22,
+      "dy": -16,
+      "note": "沙頭角窄軌支線的主要站點。圖中位置為依史料整理的概略位置。",
+      "source": "stk",
+      "photo": null,
+      "group": "stk",
+      "names": []
+    },
+    {
+      "id": "SCA",
+      "zh": "石涌凹",
+      "en": "Shek Chung Au",
+      "lon": 114.212069,
+      "lat": 22.538968,
+      "start": "1912-04-01",
+      "end": "1928-04-01",
+      "dx": 24,
+      "dy": 16,
+      "note": "沙頭角窄軌支線的主要站點。圖中位置為依史料整理的概略位置。",
+      "source": "stk",
+      "photo": null,
+      "group": "stk",
+      "names": []
+    },
+    {
+      "id": "STK",
+      "zh": "沙頭角",
+      "en": "Sha Tau Kok",
+      "lon": 114.22526,
+      "lat": 22.54587,
+      "start": "1912-04-01",
+      "end": "1928-04-01",
+      "dx": 27,
+      "dy": -12,
+      "note": "沙頭角窄軌支線的主要站點。圖中位置為依史料整理的概略位置。",
+      "source": "stk",
+      "photo": null,
+      "group": "stk",
+      "names": []
+    }
+  ],
+  "events": [
+    {
+      "date": "1910-10-01",
+      "title": "英段通車",
+      "note": "尖沙咀至羅湖的鐵路通車，七個早期客運站與現代站序不同。",
+      "source": "kcr"
+    },
+    {
+      "date": "1912-04-01",
+      "title": "沙頭角支線全通",
+      "note": "粉嶺至沙頭角的610毫米窄軌鐵路全線投入服務。",
+      "source": "stk"
+    },
+    {
+      "date": "1916-12-31",
+      "title": "總站與鄉郊支線",
+      "note": "九龍永久總站全面啟用；沙頭角支線增設停靠點。",
+      "source": "stk"
+    },
+    {
+      "date": "1925-12-31",
+      "title": "啟德飛行場",
+      "note": "早期啟德飛行場出現，尚非後來伸入海灣的13/31跑道。",
+      "source": "cad"
+    },
+    {
+      "date": "1928-04-01",
+      "title": "沙頭角支線停用",
+      "note": "公路競爭後，窄軌支線退役。可勾選舊線查看其走廊。",
+      "source": "stk"
+    },
+    {
+      "date": "1946-12-31",
+      "title": "戰後修復",
+      "note": "1941–1945年戰事及佔領造成中斷與損毀，此截面呈現戰後走廊，並非戰時班次圖。",
+      "source": "kcr"
+    },
+    {
+      "date": "1950-12-31",
+      "title": "和合石支線",
+      "note": "通往墳場的短支線投入服務；羅湖已成邊界客運終點。",
+      "source": "whs"
+    },
+    {
+      "date": "1958-12-31",
+      "title": "馬料水與新跑道",
+      "note": "馬料水站已啟用；啟德伸入九龍灣的新跑道於1958年投入服務。",
+      "source": "runway"
+    },
+    {
+      "date": "1967-01-01",
+      "title": "馬料水改名大學",
+      "note": "以中大1966年校刊公告為準，從本日起使用大學站之名。",
+      "source": "cuhk"
+    },
+    {
+      "date": "1975-11-30",
+      "title": "九龍總站遷紅磡",
+      "note": "尖沙咀總站退出服務，新九龍總站在紅磡啟用。",
+      "source": "kcr"
+    },
+    {
+      "date": "1978-10-07",
+      "title": "馬場支線",
+      "note": "特殊服務站接駁新啟用的沙田馬場。",
+      "source": "kcr"
+    },
+    {
+      "date": "1982-05-06",
+      "title": "首階段電氣化",
+      "note": "九龍至沙田先行電氣化，九龍塘站加入。",
+      "source": "kcr"
+    },
+    {
+      "date": "1983-04-09",
+      "title": "和合石告別前夕",
+      "note": "仍可見和合石支線、舊大埔墟及大埔滘站；翌日為和合石最後一次清明服務。",
+      "source": "whs"
+    },
+    {
+      "date": "1983-08-31",
+      "title": "全線電氣化",
+      "note": "新大埔墟及大圍出現；舊大埔墟、大埔滘及和合石退出營運。火炭站此時尚未啟用。",
+      "source": "kcr"
+    },
+    {
+      "date": "1985-02-15",
+      "title": "火炭站",
+      "note": "火炭加入電氣化後的車站網絡。",
+      "source": "fo"
+    },
+    {
+      "date": "1989-05-09",
+      "title": "太和站",
+      "note": "大埔北面的太和站投入服務。",
+      "source": "modern"
+    },
+    {
+      "date": "1996-12-31",
+      "title": "啟德仍在營運",
+      "note": "1996年的香港機場仍是啟德；赤鱲角新機場正興建。",
+      "source": "cad"
+    },
+    {
+      "date": "1998-07-05",
+      "title": "啟德最後營運日",
+      "note": "啟德尚在服務；赤鱲角等待翌日接棒。",
+      "source": "airport"
+    },
+    {
+      "date": "1998-07-06",
+      "title": "機場西移",
+      "note": "香港國際機場在赤鱲角啟用，啟德轉為舊址。",
+      "source": "airport"
+    },
+    {
+      "date": "2004-10-24",
+      "title": "東鐵延至尖東",
+      "note": "東鐵從紅磡伸延至尖東，恢復服務尖沙咀一帶。",
+      "source": "tst"
+    },
+    {
+      "date": "2007-08-15",
+      "title": "落馬洲支線",
+      "note": "新分支在九廣營運時期啟用，北端形成兩個終點。",
+      "source": "kcr"
+    },
+    {
+      "date": "2007-12-02",
+      "title": "兩鐵營運合併",
+      "note": "營運品牌改為港鐵；旺角站改稱旺角東。",
+      "source": "merger"
+    },
+    {
+      "date": "2009-08-16",
+      "title": "尖東改屬西鐵",
+      "note": "東鐵南端回到紅磡；尖東繼續服務，但改由西鐵營運。",
+      "source": "tst"
+    },
+    {
+      "date": "2022-05-15",
+      "title": "東鐵過海",
+      "note": "會展與金鐘加入，主線跨越維多利亞港。",
+      "source": "cross"
+    },
+    {
+      "date": "2026-09-16",
+      "title": "今日東鐵",
+      "note": "16個站，包括馬場特殊服務站及羅湖、落馬洲兩個分支終點。",
+      "source": "mtr"
+    }
+  ],
+  "sources": {
+    "kcr": {
+      "title": "九鐵：歷史里程碑",
+      "url": "https://www.kcrc.com/tc/about-kcrc/history.html"
+    },
+    "stk": {
+      "title": "沙頭角支線：車站及停靠點",
+      "url": "https://en.wikipedia.org/wiki/Sha_Tau_Kok_Branch"
+    },
+    "whs": {
+      "title": "和合石支線：運作及停用",
+      "url": "https://zh.wikipedia.org/wiki/和合石支線"
+    },
+    "modern": {
+      "title": "香港工業史：九廣鐵路現代化",
+      "url": "https://industrialhistoryhk.org/kowloon-canton-railway-british-section-modernisation/"
+    },
+    "cuhk": {
+      "title": "中大校刊：大學站於1967年1月1日改名",
+      "url": "https://www.iso.cuhk.edu.hk/images/publication/archive/bulletin/201302s/html5/files/assets/common/downloads/bulletin202001_en.pdf"
+    },
+    "merger": {
+      "title": "港鐵：2007年12月2日營運合併",
+      "url": "https://www.mtr.com.hk/en/corporate/overview/profile_index.html"
+    },
+    "mtr": {
+      "title": "港鐵：現行車站名單",
+      "url": "https://www.mtr.com.hk/en/customer/services/system_map.html"
+    },
+    "cad": {
+      "title": "民航處：啟德機場1925–1998",
+      "url": "https://www.cad.gov.hk/english/kaitak.html"
+    },
+    "runway": {
+      "title": "民航處：1958年13/31跑道啟用",
+      "url": "https://www.cad.gov.hk/reports/CADLink/Issue75.pdf"
+    },
+    "airport": {
+      "title": "機管局：赤鱲角機場1998年7月6日啟用",
+      "url": "https://www.hongkongairport.com/en/the-airport/hkia-at-a-glance/fact-figures.page"
+    },
+    "calligraphy": {
+      "title": "港鐵：站名書法的故事",
+      "url": "https://www.mtr.com.hk/en/corporate/publications/mtr-calligraphy.html"
+    },
+    "type": {
+      "title": "港鐵：標準字體設計",
+      "url": "https://www.mtr.com.hk/en/corporate/publications/mtr-typeface-design.html"
+    },
+    "land": {
+      "title": "Natural Earth：公有領域底圖",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+    },
+    "fo": {
+      "title": "火炭站：1985年啟用",
+      "url": "https://en.wikipedia.org/wiki/Fo_Tan_station"
+    },
+    "tst": {
+      "title": "尖東站：2004年東鐵延伸及2009年改屬西鐵",
+      "url": "https://en.wikipedia.org/wiki/East_Tsim_Sha_Tsui_station"
+    },
+    "huh": {
+      "title": "紅磡站：站名及歷史",
+      "url": "https://en.wikipedia.org/wiki/Hung_Hom_station"
+    },
+    "cross": {
+      "title": "港鐵：東鐵綫過海段",
+      "url": "https://www.mtr.com.hk/en/corporate/projects/shatin_central_link.html"
+    }
+  },
+  "photos": {
+    "366052": {
+      "src": "../img/rail-history/366052.jpg",
+      "title": "MTR Kowloon Tong station (sign).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:MTR_Kowloon_Tong_station_(sign).jpg",
+      "author": "No machine-readable author provided. Carlsmith assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "date": "12 October 2005 (according to Exif data)",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "4356240": {
+      "src": "../img/rail-history/4356240.jpg",
+      "title": "TaiPoMarketStation.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:TaiPoMarketStation.jpg",
+      "author": "華德禹",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "date": "2008-07-11",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "4900568": {
+      "src": "../img/rail-history/4900568.jpg",
+      "title": "Hung Hom Station name.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hung_Hom_Station_name.jpg",
+      "author": "User:Yingwai0708",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "date": "2008-09-20",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "9970970": {
+      "src": "../img/rail-history/9970970.jpg",
+      "title": "火炭站1.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:%E7%81%AB%E7%82%AD%E7%AB%991.JPG",
+      "author": "Qwer132477",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "date": "來源未載拍攝日期",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "10682019": {
+      "src": "../img/rail-history/10682019.jpg",
+      "title": "University Station 02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:University_Station_02.jpg",
+      "author": "Qwer132477",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "date": "2010-06-18",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "27039873": {
+      "src": "../img/rail-history/27039873.jpg",
+      "title": "Sheung Shui Station 2013 07 part4.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Sheung_Shui_Station_2013_07_part4.JPG",
+      "author": "Qwer132477",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "date": "2013-07-02 10:26:02",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "34949567": {
+      "src": "../img/rail-history/34949567.jpg",
+      "title": "Tai Wai KCR Sign.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Tai_Wai_KCR_Sign.JPG",
+      "author": "Bourquie at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "date": "12 May 2007 (original upload date)",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "54697011": {
+      "src": "../img/rail-history/54697011.jpg",
+      "title": "HK FL 粉嶺站 Fanling Station sign December 2017 Lnv2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_FL_%E7%B2%89%E5%B6%BA%E7%AB%99_Fanling_Station_sign_December_2017_Lnv2.jpg",
+      "author": "Lingeeposallrs",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "date": "2017-01-02 13:46:51",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "85723328": {
+      "src": "../img/rail-history/85723328.jpg",
+      "title": "TAW sign 2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:TAW_sign_2.jpg",
+      "author": "Normal Player GL",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "date": "2019-11-03 15:06:32",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "140616401": {
+      "src": "../img/rail-history/140616401.jpg",
+      "title": "HK Admiralty MTR Station platform name sign November 2023 R12S.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_Admiralty_MTR_Station_platform_name_sign_November_2023_R12S.jpg",
+      "author": "GRSIATEOM RIOUADOW",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "date": "2023-11-11 10:19:08",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "9971001": {
+      "src": "../img/rail-history/9971001.jpg",
+      "title": "旺角東.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92%E6%9D%B1.JPG",
+      "author": "Qwer132477",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "date": "來源未載拍攝日期",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "39605571": {
+      "src": "../img/rail-history/39605571.jpg",
+      "title": "Shatin 027.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Shatin_027.jpg",
+      "author": "K.C. Tang at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "date": "28 July 2005 (according to Exif data)",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "106439348": {
+      "src": "../img/rail-history/106439348.jpg",
+      "title": "Racecourse Station 2021 06 part2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Racecourse_Station_2021_06_part2.jpg",
+      "author": "Qwer132477",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "date": "2021-06-06 12:12:39",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "118019830": {
+      "src": "../img/rail-history/118019830.jpg",
+      "title": "Exhibition Centre Station platform 1 15-05-2022(10).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Exhibition_Centre_Station_platform_1_15-05-2022(10).jpg",
+      "author": "LN9267",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "date": "2022-05-15 10:59:33",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "118019888": {
+      "src": "../img/rail-history/118019888.jpg",
+      "title": "Exhibition Centre Station platform 1 15-05-2022.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Exhibition_Centre_Station_platform_1_15-05-2022.jpg",
+      "author": "LN9267",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "date": "2022-05-15 10:57:44",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "118387943": {
+      "src": "../img/rail-history/118387943.jpg",
+      "title": "Exhibition Centre Station East Rail Line History Exhibition (Racecourse Station).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Exhibition_Centre_Station_East_Rail_Line_History_Exhibition_(Racecourse_Station).jpg",
+      "author": "Nv7801",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "date": "2022-05-27 16:11:43",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "118387945": {
+      "src": "../img/rail-history/118387945.jpg",
+      "title": "Exhibition Centre Station East Rail Line History Exhibition (Lo Wu Station).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Exhibition_Centre_Station_East_Rail_Line_History_Exhibition_(Lo_Wu_Station).jpg",
+      "author": "Nv7801",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "date": "2022-05-27 16:16:14",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "147038140": {
+      "src": "../img/rail-history/147038140.jpg",
+      "title": "HK MTR Admiralty Station platform name sign blue wall March 2024 R12S.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_MTR_Admiralty_Station_platform_name_sign_blue_wall_March_2024_R12S.jpg",
+      "author": "TWCarter U4100",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "date": "2024-04-01 14:25:58",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "4604839": {
+      "src": "../img/rail-history/4604839.jpg",
+      "title": "Tai Wo Station Platform 200808.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tai_Wo_Station_Platform_200808.jpg",
+      "author": "WiNG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "date": "2008-08-18",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    },
+    "108539458": {
+      "src": "../img/rail-history/108539458.jpg",
+      "title": "HK MTR 東鐵綫 East Rail Line 沙田站 Shatin Station name sign August 2021 SSG 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_MTR_%E6%9D%B1%E9%90%B5%E7%B6%AB_East_Rail_Line_%E6%B2%99%E7%94%B0%E7%AB%99_Shatin_Station_name_sign_August_2021_SSG_01.jpg",
+      "author": "GAIYusk LSMAKS",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "date": "2021-08-11 17:45:54",
+      "note": "Wikimedia縮圖；未裁切或調色。"
+    }
+  }
+}

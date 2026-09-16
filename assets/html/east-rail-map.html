@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>九廣到東鐵｜香港鐵路歷史地圖 1910–2026</title>
+    <style>
+      @font-face {
+        font-family: HKRail;
+        src: url("../fonts/rail-history/HKRail-Subset.woff2") format("woff2");
+        font-display: swap;
+        font-weight: 100 900;
+      }
+      :root {
+        font-family: HKRail, "Noto Serif HK", "Noto Serif CJK HK", serif;
+        color: #17313d;
+        background: #f4f6f5;
+        --rail: #3196cb;
+        --branch: #a56128;
+        --sea: #d1e6e9;
+        --land: #f1f2e9;
+        --line: #d2dee0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+      }
+      button,
+      select {
+        color: inherit;
+        background: #fff;
+        border: 1px solid #bdcdd1;
+        border-radius: 5px;
+        min-height: 42px;
+        padding: 7px 12px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:hover {
+        background: #e8f2f4;
+      }
+      button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      a {
+        color: #176185;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #005e8b;
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .shell {
+        max-width: 1500px;
+        margin: auto;
+      }
+      .masthead {
+        background: #153441;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 30px;
+        gap: 20px;
+      }
+      .masthead p {
+        margin: 0 0 6px;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+      }
+      .masthead h1 {
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        margin: 0;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .brand img {
+        width: 55px;
+        height: 48px;
+        object-fit: contain;
+        background: white;
+        padding: 6px;
+        border-radius: 4px;
+      }
+      .brand strong {
+        font-size: 19px;
+        display: block;
+      }
+      .brand small {
+        display: block;
+        font-size: 12px;
+        color: #d4e6ec;
+        margin-top: 3px;
+      }
+      .timeline {
+        background: #fff;
+        padding: 18px 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .timeline-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .year {
+        font-size: 34px;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.04em;
+      }
+      .timeline-top label {
+        font-size: 14px;
+      }
+      .timeline-top select {
+        max-width: 360px;
+        width: 100%;
+      }
+      .time-controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 10px 0;
+      }
+      .time-controls input {
+        flex: 1;
+        min-width: 0;
+        accent-color: var(--rail);
+        height: 26px;
+      }
+      .time-controls button {
+        min-width: 44px;
+      }
+      .time-ends {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        margin: 0 59px;
+        color: #647d85;
+      }
+      .event {
+        margin: 10px 0 0;
+        line-height: 1.65;
+        font-size: 15px;
+      }
+      .event strong {
+        margin-right: 12px;
+      }
+      .event a {
+        white-space: nowrap;
+        font-size: 13px;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        border-bottom: 1px solid var(--line);
+      }
+      .canvas {
+        position: relative;
+        min-width: 0;
+        background: var(--sea);
+      }
+      #map {
+        display: block;
+        width: 100%;
+        height: 680px;
+        touch-action: none;
+        cursor: grab;
+      }
+      #map.dragging {
+        cursor: grabbing;
+      }
+      .land {
+        fill: var(--land);
+        stroke: #a8c2bd;
+        stroke-width: 0.9;
+        fill-rule: evenodd;
+      }
+      .region {
+        fill: #6d888c;
+        font-size: 18px;
+        text-anchor: middle;
+        pointer-events: none;
+      }
+      .landmark text {
+        font-size: 17px;
+        fill: #315762;
+        paint-order: stroke;
+        stroke: var(--sea);
+        stroke-width: 4;
+        stroke-linejoin: round;
+      }
+      .landmark.airport text {
+        font-size: 18px;
+        font-weight: 600;
+        fill: #7c542b;
+      }
+      .landmark .point {
+        fill: #a66b31;
+        stroke: #fff;
+        stroke-width: 2;
+      }
+      .airport-runway {
+        stroke: #a89062;
+        stroke-width: 7;
+        stroke-linecap: butt;
+      }
+      .airport-runway.inactive {
+        stroke-dasharray: 5 4;
+        opacity: 0.6;
+      }
+      .rail {
+        fill: none;
+        stroke: var(--rail);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .rail-under {
+        fill: none;
+        stroke: white;
+        stroke-width: 9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .rail.stk,
+      .rail.whs {
+        stroke: var(--branch);
+      }
+      .rail.race {
+        stroke-dasharray: 5 5;
+        stroke-width: 3.7;
+      }
+      .rail.ghost {
+        stroke: #868d88;
+        stroke-dasharray: 4 6;
+        stroke-width: 2.5;
+        opacity: 0.7;
+      }
+      .station {
+        cursor: pointer;
+      }
+      .hit {
+        fill: transparent;
+      }
+      .station .stop {
+        fill: white;
+        stroke: var(--rail);
+        stroke-width: 2.4;
+      }
+      .station.branch .stop {
+        stroke: var(--branch);
+      }
+      .station text {
+        font-size: 17px;
+        fill: #123645;
+        paint-order: stroke;
+        stroke: var(--land);
+        stroke-width: 4;
+        stroke-linejoin: round;
+      }
+      .station.ghost text {
+        fill: #727a77;
+        font-size: 14px;
+      }
+      .station.ghost .stop {
+        stroke: #89938e;
+        stroke-dasharray: 2 2;
+      }
+      .station .leader {
+        stroke: #8eaaa9;
+        stroke-width: 0.8;
+        fill: none;
+      }
+      .station.selected .stop,
+      .station:focus .stop {
+        fill: #113c53;
+        stroke: white;
+        stroke-width: 3;
+      }
+      .station:focus {
+        outline: none;
+      }
+      .station.selected text {
+        fill: #005e89;
+      }
+      .bound {
+        font-size: 13px;
+        fill: #576d78;
+      }
+      .tools {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-width: calc(100% - 28px);
+      }
+      .tools button {
+        box-shadow: 0 2px 8px #16344212;
+        font-size: 14px;
+      }
+      .map-bottom {
+        position: absolute;
+        bottom: 10px;
+        left: 14px;
+        right: 14px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: end;
+        pointer-events: none;
+      }
+      .map-bottom span {
+        font-size: 12px;
+        background: #e9f4f5dc;
+        padding: 4px 7px;
+        border-radius: 4px;
+      }
+      .north {
+        font-size: 15px;
+        text-align: center;
+      }
+      .north b {
+        font-size: 25px;
+        display: block;
+      }
+      .airport-summary {
+        padding: 11px 18px;
+        background: #e7f0ef;
+        border-top: 1px solid #b9d0d0;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .airport-summary strong {
+        color: #745428;
+        margin-right: 8px;
+      }
+      aside {
+        padding: 20px;
+        background: #fff;
+        border-left: 1px solid var(--line);
+        min-width: 0;
+      }
+      aside label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      aside select {
+        width: 100%;
+        font-size: 15px;
+      }
+      .station-card {
+        margin-top: 20px;
+      }
+      .station-card h2 {
+        font-size: 30px;
+        letter-spacing: 0.08em;
+        margin: 4px 0;
+      }
+      .station-card .english {
+        font-size: 14px;
+        color: #567380;
+        margin: 0 0 12px;
+      }
+      .station-card .period {
+        color: #925c2e;
+        font-size: 13px;
+        margin: 10px 0;
+      }
+      .station-card .description {
+        line-height: 1.8;
+        font-size: 15px;
+        margin: 12px 0;
+      }
+      .station-card .source-link {
+        font-size: 13px;
+      }
+      .photo {
+        margin: 16px -20px 10px;
+        background: #e7eeee;
+      }
+      .photo img {
+        width: 100%;
+        max-height: 260px;
+        object-fit: contain;
+        display: block;
+      }
+      .photo figcaption {
+        padding: 10px 16px;
+        font-size: 12px;
+        line-height: 1.65;
+        color: #526b73;
+      }
+      .photo a {
+        font-size: 12px;
+      }
+      .no-photo {
+        background: #edf1ef;
+        padding: 15px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #687b7c;
+        border-left: 3px solid #a8bfc1;
+      }
+      .status {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: #396879;
+      }
+      .legend {
+        padding-top: 14px;
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        line-height: 2;
+      }
+      .swatch {
+        display: inline-block;
+        width: 23px;
+        border-top: 4px solid var(--rail);
+        margin-right: 8px;
+        vertical-align: middle;
+      }
+      .swatch.branch {
+        border-color: var(--branch);
+      }
+      .swatch.ghost {
+        border-color: #89938e;
+        border-top-style: dashed;
+      }
+      .swatch.race {
+        border-top-style: dashed;
+      }
+      .branches {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        padding: 22px 28px;
+      }
+      .branch-card {
+        border-top: 3px solid #b6814d;
+        padding: 16px 0;
+      }
+      .branch-card h2 {
+        font-size: 21px;
+        margin: 0 0 8px;
+      }
+      .branch-card .dates {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        color: #966333;
+      }
+      .branch-card p {
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 10px 0;
+      }
+      .branch-card button {
+        font-size: 14px;
+      }
+      .branch-state {
+        font-size: 13px;
+        margin-left: 12px;
+        color: #91612f;
+      }
+      .references {
+        padding: 0 28px 24px;
+        font-size: 13px;
+        line-height: 1.8;
+        color: #5b737d;
+      }
+      .references summary {
+        cursor: pointer;
+        color: #284f62;
+        font-size: 15px;
+      }
+      .references ul {
+        padding-left: 20px;
+      }
+      .references p {
+        margin: 8px 0;
+      }
+      .layer-control {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin: 14px 0 0;
+        font-size: 14px;
+      }
+      .layer-control input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--branch);
+      }
+      @media (max-width: 850px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 0 22px;
+        }
+        .station-card {
+          grid-column: 1/-1;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 0 20px;
+        }
+        .station-card .text-side {
+          grid-column: 1;
+        }
+        .photo {
+          grid-column: 2;
+          grid-row: 1;
+          margin: 0;
+        }
+        .photo img {
+          height: 200px;
+        }
+        .legend {
+          margin-top: 5px;
+          grid-column: 1/-1;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0 20px;
+        }
+        #map {
+          height: 660px;
+        }
+      }
+      @media (max-width: 540px) {
+        .masthead {
+          padding: 18px 16px;
+        }
+        .brand strong {
+          font-size: 15px;
+        }
+        .brand small {
+          display: none;
+        }
+        .brand img {
+          width: 42px;
+          height: 42px;
+        }
+        .masthead p {
+          font-size: 10px;
+        }
+        .masthead h1 {
+          font-size: 23px;
+        }
+        .timeline {
+          padding: 14px 16px;
+        }
+        .year {
+          font-size: 29px;
+        }
+        .timeline-top {
+          gap: 14px;
+        }
+        .timeline-top label {
+          max-width: 60%;
+          font-size: 12px;
+        }
+        .timeline-top select {
+          font-size: 13px;
+          max-width: 205px;
+        }
+        .time-controls {
+          gap: 8px;
+        }
+        .time-ends {
+          margin: 0 51px;
+        }
+        .event {
+          font-size: 14px;
+        }
+        #map {
+          height: 560px;
+        }
+        .tools button {
+          padding: 6px 9px;
+          font-size: 13px;
+        }
+        .branches {
+          grid-template-columns: 1fr;
+          padding: 16px;
+          gap: 3px;
+        }
+        aside {
+          padding: 16px;
+          display: block;
+        }
+        .station-card {
+          display: block;
+        }
+        .photo {
+          margin: 15px 0;
+        }
+        .photo img {
+          height: auto;
+          max-height: 240px;
+        }
+        .references {
+          padding: 0 16px 22px;
+        }
+        .map-bottom span {
+          max-width: 80%;
+          font-size: 11px;
+        }
+        .airport-summary {
+          font-size: 13px;
+        }
+        .station text {
+          font-size: 21px;
+        }
+        .region {
+          font-size: 22px;
+        }
+        .landmark text {
+          font-size: 22px;
+        }
+      }
+
+      #map .station text {
+        font-size: calc(17px * var(--label-scale, 1));
+      }
+      #map .station.ghost text {
+        font-size: calc(14px * var(--label-scale, 1));
+      }
+      #map .region,
+      #map .landmark text {
+        font-size: calc(18px * var(--label-scale, 1));
+      }
+      #map .bound {
+        font-size: calc(13px * var(--label-scale, 1));
+      }
+      @media (max-width: 540px) {
+        #map {
+          height: 380px;
+        }
+        #map .station text {
+          font-size: calc(24px * var(--label-scale, 1));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p>HONG KONG RAILWAY ATLAS · 1910—2026</p>
+          <h1>九廣到東鐵</h1>
+        </div>
+        <div class="brand">
+          <img id="brand-logo" src="../img/rail-history/mtr-logo.svg" alt="港鐵標誌" />
+          <div><strong id="brand-name">港鐵</strong><small id="brand-era">東鐵綫</small></div>
+        </div>
+      </header>
+      <section class="timeline" aria-label="鐵路歷史時間軸">
+        <div class="timeline-top">
+          <output class="year" id="year" for="timeline">2026</output
+          ><label>選擇歷史截面<select id="era-select" aria-label="選擇歷史日期"></select></label>
+        </div>
+        <div class="time-controls">
+          <button id="previous" aria-label="上一個歷史截面">←</button
+          ><input id="timeline" type="range" min="0" max="24" value="24" aria-label="歷史時間軸" /><button id="next" aria-label="下一個歷史截面">
+            →
+          </button>
+        </div>
+        <div class="time-ends"><span>1910 · 英段通車</span><span>2026 · 今日東鐵</span></div>
+        <p class="event" id="event" aria-live="polite"></p>
+      </section>
+      <div class="workspace">
+        <section class="canvas" aria-label="地圖與地標">
+          <svg id="map" viewBox="0 0 1000 716" tabindex="0" role="group" aria-label="香港歷史鐵路互動地圖。拖曳平移，加減鍵縮放，方向鍵移動。">
+            <title>香港鐵路歷史地圖</title>
+            <rect x="-2000" y="-2000" width="5000" height="5000" fill="#d1e6e9" />
+            <g class="land">
+              <path
+                d="M1000.0,-0.0L1000.0,171.11L995.73,167.3L995.1,166.69L995.35,165.81L1000.0,150.4L1000.0,148.98L994.48,134.17L1000.0,128.61L1000.0,84.98L999.36,84.37L999.36,72.92L986.46,63.77L972.57,47.03L962.68,32.47L949.16,30.7L946.65,30.37L939.01,35.52L933.5,21.02L934.38,17.7L936.13,11.73L928.87,0.0L732.62,0.0L734.06,7.6L726.42,11.73L686.48,3.4L676.34,11.73L645.67,32.47L628.14,50.08L615.12,56.93L622.63,56.32L611.11,71.49L603.35,80.84L592.08,92.43L584.57,92.43L583.57,110.38L596.84,106.52L597.97,100.15L616.0,95.0L622.01,88.36L633.9,66.27L639.91,64.99L644.67,70.2L653.18,64.99L657.94,70.2L651.18,84.16L660.32,81.93L670.21,91.14L669.46,102.46L676.97,107.27L689.24,100.15L691.99,106.52L691.99,117.02L688.74,130.44L700.26,131.25L706.52,141.21L720.79,148.19L763.98,135.25L773.5,129.96L777.13,139.18L748.21,162.55L731.43,178.14L713.28,186.06L693.0,195.01L674.97,208.08L667.83,219.67L651.93,230.17L639.91,230.17L617.25,200.16L595.59,204.22L587.33,198.87L583.57,206.8L586.07,220.96L593.21,224.82L595.59,236.54L584.57,233.97L583.57,226.31L572.68,219.67L554.77,222.24L548.76,230.17L519.22,236.34L533.11,244.4L550.02,256.19L569.55,269.47L587.33,282.07L584.57,295.15L592.08,301.58L583.57,318.59L593.21,315.81L605.23,291.35L621.88,275.16L628.02,257.48L636.66,257.21L648.42,265.2L672.59,265.2L675.97,273.87L672.59,289.8L680.85,300.3L686.86,283.36L706.14,273.06L686.86,243.11L706.14,227.6L725.55,222.24L724.3,208.08L759.6,183.08L761.6,191.15L770.37,192.98L761.6,209.37L778.01,213.57L781.64,239.18L773.5,249.75L780.64,263.78L788.9,253.61L796.28,278.21L803.55,276.92L802.42,248.13L815.19,214.52L827.46,224.82L826.71,239.32L831.09,249.75L855.0,251.04L876.54,256.19L872.91,269.06L878.92,295.15L860.51,286.54L848.87,284.65L831.09,319.74L838.48,315.47L853.75,337.43L861.14,373.06L856.26,374.28L855.0,366.02L840.61,365.27L845.36,379.5L839.35,393.86L831.09,401.59L816.69,406.67L811.68,428.89L803.55,417.17L803.55,396.44L787.65,406.67L783.14,395.15L773.5,383.36L775.88,357.48L754.47,348.4L751.71,334.04L738.57,343.39L723.17,347.05L701.51,331.4L689.24,331.4L674.97,352.26L682.1,376.93L691.99,391.29L686.86,402.88L672.59,390.0L671.34,373.06L659.07,379.5L654.68,389.8L670.46,405.72L680.85,448.41L687.99,450.91L709.65,455.32L710.9,474.29L716.91,474.29L729.05,471.71L740.95,487.36L731.81,498.27L719.54,506.81L708.52,502.95L706.14,504.24L707.27,513.38L707.02,526.32L723.17,521.11L727.93,534.18L727.93,545.91L718.04,552.34L706.14,541.84L689.74,532.08L691.99,517.25L682.1,489.94L668.96,479.64L670.21,466.56L671.34,456.27L654.68,445.7L648.42,474.29L650.8,489.94L629.14,513.38L612.49,496.44L587.33,465.28L592.08,480.93L588.45,480.93L562.29,452.47L548.51,468.33L556.03,479.64L556.03,484.72L544.13,479.64L541.0,492.18L533.11,497.73L525.98,501.66L518.84,492.58L520.34,473.75L516.46,465.28L515.21,457.55L506.95,457.55L506.95,445.83L495.68,435.4L474.14,422.93L452.86,412.56L451.61,421.03L435.96,395.15L432.33,373.06L422.81,366.56L411.54,377.94L383.25,373.06L382.0,378.21L369.85,378.21L364.97,384.65L350.7,380.79L338.8,384.65L322.9,391.29L293.1,399.01L284.59,393.86L284.59,384.65L259.43,384.65L249.04,376.18L234.89,371.71L225.75,350.98L219.86,349.69L216.36,337.9L206.72,348.54L222.49,362.9L192.19,366.56L176.67,379.5L154.88,367.85L147.62,367.85L129.84,356.13L135.85,336.61L123.96,318.59L103.05,301.79L122.21,285.39L154.88,283.36L170.78,271.77L190.94,233.97L227.0,218.38L259.43,168.92L269.07,168.92L281.09,172.99L279.58,183.08L278.71,195.01L284.59,191.15L302.75,186.06L307.5,186.06L309.88,179.42L308.63,170.41L308.63,157.34L326.53,148.19L350.7,141.75L356.58,135.25L362.72,123.46L374.61,119.6L382.0,117.02L392.76,111.67L388.26,100.97L383.25,103.95L384.13,110.32L364.97,113.36L351.45,121.56L346.57,138.3L326.16,138.57L321.15,132.27L320.15,130.91L316.64,126.85L316.14,126.31L316.02,126.17L290.1,112.28L260.43,98.86L242.27,96.83L237.52,93.72L216.36,93.72L205.84,86.4L200.46,102.46L187.6,110.16L182.92,131.21L182.79,149.28L181.17,165.84L162.77,168.31L146.24,171.43L131.22,168.72L128.34,170.48L123.58,173.46L122.58,187.08L92.84,228.6L79.2,194.26L68.25,186.19L58.27,158.47L55.62,130.72L79.76,126.31L98.29,114.65L76.76,88.77L21.17,46.69L5.9,30.1L0.0,21.59L0.0,0.0Z"
+              />
+              <path
+                d="M25.3,654.24L14.16,641.23L12.16,619.48L11.28,601.73L14.16,592.45L29.56,592.45L29.56,575.92L41.2,572.8L41.2,562.37L31.69,554.85L32.44,554.31L45.96,543.74L56.85,534.52L57.85,531.61L72.0,529.03L83.02,517.25L96.16,495.02L125.09,495.02L140.74,496.44L151.38,508.1L167.15,501.66L202.96,480.93L225.75,486.08L236.52,467.85L249.91,465.28L260.8,445.83L288.22,423.74L293.1,435.4L328.91,406.67L337.43,412.56L345.94,422.39L341.18,435.4L338.8,449.69L332.54,444.34L320.52,441.97L309.88,441.97L307.13,467.92L281.09,463.99L281.09,486.08L295.61,479.71L288.6,501.12L290.6,541.84L267.94,541.84L254.42,536.55L272.7,562.64L249.91,580.8L284.59,604.31L261.8,622.53L233.76,635.68L231.76,623.89L231.76,587.37L213.98,587.37L199.33,587.37L177.92,587.37L151.38,609.46L140.74,609.46L135.85,617.39L151.38,621.25L151.38,631.48L137.11,641.03L117.32,642.72L98.54,623.89L96.16,612.1L83.02,616.1L67.24,627.62L44.83,647.06L25.3,654.24Z"
+              />
+              <path
+                d="M472.89,684.73L432.08,687.58L437.09,673.15L437.09,622.53L421.94,622.81L425.19,612.1L425.69,589.81L435.83,593.87L442.22,612.98L454.99,627.01L465.88,622.53L465.88,632.83L454.99,640.69L474.14,639.34L491.8,639.34L499.44,643.4L481.66,655.87L475.52,664.2L485.16,684.87L472.89,684.73Z"
+              />
+              <path
+                d="M593.21,506.81L602.73,517.25L612.49,514.67L624.38,519.82L636.4,541.84L648.42,551.05L648.42,567.99L638.91,579.65L644.67,595.23L651.93,609.46L644.67,612.1L655.56,643.4L636.4,647.26L631.52,640.69L619.63,630.26L619.5,612.78L614.62,593.47L604.1,584.73L595.09,592.25L604.1,595.23L604.1,608.17L597.97,609.46L587.33,622.53L597.97,639.4L593.21,651.13L599.22,662.91L581.07,666.78L578.56,640.69L583.57,636.83L579.31,628.77L563.16,636.83L556.03,632.83L563.16,623.89L552.4,617.39L559.53,606.88L556.03,597.8L542.63,595.23L544.38,581.07L524.85,593.94L518.84,603.02L515.21,603.02L511.7,593.94L509.2,582.15L495.68,574.43L470.76,573.21L460.12,567.99L453.86,554.91L451.61,547.19L444.35,534.18L434.71,530.32L435.96,519.82L439.46,517.25L446.85,513.38L460.12,506.81L475.52,501.66L492.17,506.81L503.19,513.38L516.46,517.25L536.74,517.25L551.02,504.24L564.29,496.44L579.06,502.47L593.21,506.81Z"
+              />
+              <path d="M104.58,716.0L107.06,710.95L123.96,705.74L123.96,716.0Z" />
+              <path d="M667.83,712.1L664.14,716.0L649.7,716.0L647.17,712.1L655.56,696.59L671.34,684.87L676.09,696.59L676.09,708.38L667.83,712.1Z" />
+              <path d="M123.96,684.87L123.96,688.73L112.82,684.87L112.82,671.86L123.96,684.87Z" />
+              <path
+                d="M644.67,687.44L635.15,690.08L635.15,675.72L635.15,674.43L643.67,674.43L651.93,671.86L655.56,679.58L648.42,687.44L644.67,687.44Z"
+              />
+              <path d="M247.28,662.91L244.78,671.86L237.64,669.28L227.0,660.34L236.52,651.13L242.52,651.13L247.28,662.91Z" />
+              <path
+                d="M295.61,638.12L302.75,640.69L314.64,640.69L309.88,656.28L302.75,651.13L285.84,662.91L284.59,652.41L295.61,644.69L295.61,638.12Z"
+              />
+              <path d="M502.06,596.52L495.68,597.8L483.78,588.66L480.28,580.8L480.28,579.65L502.06,584.73L502.06,596.52Z" />
+              <path
+                d="M716.91,558.78L716.91,569.28L720.79,578.36L715.66,587.37L705.01,595.23L700.26,586.08L694.37,584.73L696.75,566.57L696.75,567.99L716.91,558.78Z"
+              />
+              <path d="M327.66,580.8L320.52,580.8L309.88,566.57L293.1,557.49L297.99,556.2L326.53,556.2L327.66,580.8Z" />
+              <path d="M335.17,554.91L327.66,554.91L331.29,545.91L338.8,545.91L341.18,547.19L335.17,554.91Z" />
+              <path d="M799.92,541.84L794.91,551.05L791.4,544.41L794.91,534.18L799.92,541.84Z" />
+              <path d="M680.85,522.53L668.96,532.9L670.21,517.25L680.85,522.53Z" />
+              <path d="M374.61,515.96L368.73,515.96L368.73,506.81L372.23,506.81L375.99,509.39L374.61,515.96Z" />
+              <path d="M324.16,497.73L320.52,506.81L327.66,506.81L327.66,513.38L314.64,517.25L314.64,501.66L315.77,501.66L324.16,497.73Z" />
+              <path d="M831.09,474.29L828.71,474.29L821.45,461.42L825.08,452.2L831.09,463.99L831.09,474.29Z" />
+              <path
+                d="M468.26,449.69L479.03,456.27L485.16,454.91L487.42,460.13L479.03,465.28L471.89,460.13L461.25,457.55L460.12,456.27L468.26,449.69Z"
+              />
+              <path
+                d="M173.16,445.83L168.41,461.42L163.27,466.56L159.64,482.22L156.14,495.02L153.76,495.02L153.76,480.93L144.12,463.99L144.12,461.42L144.12,460.13L153.76,456.27L158.52,445.83L163.27,452.2L173.16,445.83Z"
+              />
+              <path d="M803.55,461.42L794.91,466.56L804.67,445.83L809.31,445.83L803.55,461.42Z" />
+              <path d="M771.12,439.4L753.09,443.26L748.21,422.39L759.23,417.17L767.49,421.03L771.12,439.4Z" />
+              <path d="M356.58,417.17L348.32,417.17L345.94,404.16L350.7,396.44L362.72,401.59L357.96,406.67L356.58,417.17Z" />
+              <path
+                d="M422.81,439.4L398.52,445.83L395.14,417.17L383.25,400.23L383.25,390.0L392.76,384.65L405.79,390.0L419.31,393.86L424.06,404.16L428.82,415.88L422.81,439.4Z"
+              />
+              <path d="M716.91,379.5L716.91,401.59L707.27,393.86L706.14,374.28L706.14,367.85L712.03,363.99L716.91,379.5Z" />
+              <path
+                d="M767.49,412.02L735.06,412.02L731.43,406.67L730.3,384.65L727.93,374.28L739.82,356.13L748.21,356.13L753.09,384.65L767.49,399.01L767.49,412.02Z"
+              />
+              <path d="M83.02,350.98L76.76,366.56L70.88,343.19L83.02,350.98Z" />
+              <path d="M823.7,192.43L814.06,206.8L804.67,182.07L812.81,171.7L820.2,172.99L823.7,192.43Z" />
+              <path d="M749.34,119.6L742.2,128.54L723.17,139.18L713.28,128.54L720.79,123.46L727.93,126.1L736.19,106.52L749.34,119.6Z" />
+              <path d="M916.35,63.77L919.86,68.92L928.25,76.78L911.6,76.78L916.35,63.77Z" />
+              <path
+                d="M706.14,55.98L719.54,66.27L736.19,59.84L748.21,63.7L729.05,70.2L720.79,70.2L715.66,70.2L724.3,91.14L706.14,81.93L701.51,71.49L706.14,55.98Z"
+              />
+            </g>
+            <g id="region-labels"></g>
+            <g id="landmarks"></g>
+            <g id="routes"></g>
+            <g id="stations"></g>
+          </svg>
+          <div class="tools">
+            <button id="zoom-in" aria-label="放大地圖">＋</button><button id="zoom-out" aria-label="縮小地圖">−</button
+            ><button id="reset">全港與機場</button><button id="rail-view">鐵路沿線</button>
+          </div>
+          <div class="map-bottom">
+            <span>拖曳／雙指縮放 · 點選車站 · 海岸為現代概略基準</span>
+            <div class="north" aria-hidden="true"><b>↑</b>N</div>
+          </div>
+        </section>
+        <aside>
+          <div>
+            <label for="station-select" id="station-label">探索車站</label
+            ><select id="station-select"></select
+            ><label class="layer-control"><input type="checkbox" id="show-retired" />顯示已退出東鐵的舊線／舊站</label>
+          </div>
+          <article class="station-card" aria-live="polite">
+            <div class="text-side">
+              <span class="status" id="station-status"></span>
+              <h2 id="station-name"></h2>
+              <p class="english" id="station-english"></p>
+              <p class="period" id="station-period"></p>
+              <p class="description" id="station-note"></p>
+              <a class="source-link" id="station-source" target="_blank" rel="noopener noreferrer">車站史料 ↗</a>
+            </div>
+            <figure class="photo" id="photo">
+              <a id="photo-link" target="_blank" rel="noopener noreferrer"><img id="station-photo" alt="" decoding="async" /></a>
+              <figcaption>
+                <div id="photo-context"></div>
+                <details>
+                  <summary>照片來源與授權</summary>
+                  <div id="photo-credit"></div>
+                </details>
+              </figcaption>
+            </figure>
+            <p id="no-photo" class="no-photo" hidden>未收錄可核對的本站站名照片。已停用的早期車站不以現代港鐵書法照片冒充歷史原貌。</p>
+          </article>
+          <div class="legend">
+            <div><i class="swatch"></i><span id="rail-label">東鐵綫</span></div>
+            <div><i class="swatch branch"></i>歷史支線</div>
+            <div><i class="swatch race"></i>馬場特殊服務</div>
+            <div><i class="swatch ghost"></i>已退出路段（可切換）</div>
+          </div>
+        </aside>
+      </div>
+      <div class="airport-summary" id="airport-summary" aria-live="polite"></div>
+      <section class="branches" aria-label="兩條歷史支線">
+        <article class="branch-card">
+          <span class="dates">1912—1928 · 610毫米窄軌</span>
+          <h2>沙頭角支線</h2>
+          <p>從粉嶺向東北伸至沙頭角。1912年全線通車，1928年4月1日停用；部分路段在1911年末已先行開放。</p>
+          <p>
+            地圖標示粉嶺、龍躍頭、孔嶺（洪嶺）、禾坑、石涌凹與沙頭角六個主要站點。1916年另增軍地、馬尾下、萊洞、大朗及新村等停靠點；其位置未逐一可靠定位，故未畫成精確站點。
+          </p>
+          <button id="focus-stk">查看 1916 年沙頭角支線</button><span class="branch-state" id="stk-state"></span>
+          <p><a href="https://en.wikipedia.org/wiki/Sha_Tau_Kok_Branch" target="_blank" rel="noopener noreferrer">支線與停靠點資料 ↗</a></p>
+        </article>
+        <article class="branch-card">
+          <span class="dates">1950—1983 · 標準軌</span>
+          <h2>和合石支線</h2>
+          <p>由粉嶺以南的主線分岔，向南通往和合石墳場。用途包括運送棺木，以及清明、重陽的掃墓客運，與前往沙頭角的窄軌線並不相同。</p>
+          <p>1950年投入服務，1983年4月10日最後一次清明列車後退役。以較大比例查看，可清楚辨認分岔點與和合石站。</p>
+          <button id="focus-whs">查看 1958 年和合石支線</button><span class="branch-state" id="whs-state"></span>
+          <p><a href="https://zh.wikipedia.org/wiki/和合石支線" target="_blank" rel="noopener noreferrer">支線運作資料 ↗</a></p>
+        </article>
+      </section>
+      <section class="references">
+        <details>
+          <summary>史料、照片、字體與地圖說明</summary>
+          <p>
+            這是25個選定日期的路線歷史示意，並非逐日班次或每年海岸線復原。車站及支線位置已簡化；海陸採 Natural Earth
+            現代基準，不將填海輪廓視作1910年的海岸。機場名稱、服務狀態及跑道符號則隨年代改變。
+          </p>
+          <p>
+            早期九廣截面以九廣標誌作時期識別，並不宣稱此版公司標誌於1910年已使用。2007年12月2日起切換港鐵營運品牌；九鐵公司並未因此消失。標誌僅用於歷史識別，本站與兩家公司無隸屬關係。
+          </p>
+          <p>
+            車站照片一律標出檔案拍攝日期；後期照片不代表當時站貌。會展、大埔墟等照片呈現一般站名字樣，不一概稱為書法。統一介面字體使用 Noto Serif CJK
+            HK 的授權子集，取香港宋體鐵路導向風格，並非港鐵專有字型。
+          </p>
+          <ul id="source-list"></ul>
+          <p>
+            字體授權：<a href="../fonts/rail-history/OFL.txt">SIL Open Font License</a>。<a href="../img/rail-history/credits.json"
+              >圖片與標誌來源清單</a
+            >。
+          </p>
+        </details>
+      </section>
+      <noscript><p>請啟用 JavaScript 以切換歷史日期、閱讀車站資料及使用互動地圖；上方兩條歷史支線的文字仍可閱讀。</p></noscript>
+    </main>
+    <script id="rail-data" type="application/json">
+      {"stations":[{"id":"KOW","zh":"九龍（尖沙咀）","en":"Kowloon · Tsim Sha Tsui","lon":114.1692,"lat":22.2935,"start":"1910-10-01","end":"1975-11-30","dx":-22,"dy":22,"note":"英段的最初南端總站。1910年使用臨時站，永久站於1916年全面啟用；1975年由紅磡新總站取代。","source":"kcr","photo":null,"group":"main","names":[]},{"id":"HU0","zh":"紅磡（舊站）","en":"Hung Hom · former station","lon":114.179,"lat":22.309,"start":"1910-10-01","end":"1921-01-01","dx":25,"dy":10,"note":"通車時的七站之一，並非1975年啟用的紅磡總站。史料記載營運至1921年，圖中位置為概略示意。","source":"kcr","photo":null,"group":"main","names":[]},{"id":"MKK","zh":"旺角東","en":"Mong Kok East","lon":114.1727,"lat":22.3223,"start":"1910-10-01","end":"","dx":-22,"dy":-1,"note":"原稱油蔴地，1969年改稱旺角；2007年營運合併時改為旺角東。","source":"modern","photo":"9971001","group":"main","names":[["1910-10-01","油蔴地","Yaumati"],["1969-01-01","旺角","Mong Kok"],["2007-12-02","旺角東","Mong Kok East"]]},{"id":"SHT","zh":"沙田","en":"Sha Tin","lon":114.187,"lat":22.382,"start":"1910-10-01","end":"","dx":24,"dy":12,"note":"1910年已設站。1982年首階段電氣化服務以沙田為北端。","source":"kcr","photo":"108539458","group":"main","names":[]},{"id":"TPK","zh":"大埔滘","en":"Tai Po Kau","lon":114.184,"lat":22.435,"start":"1910-10-01","end":"1983-05-02","dx":30,"dy":14,"note":"早期稱大埔站，靠近海岸及碼頭；1983年電氣化第二階段開通時停用。位置為舊站概略位置。","source":"kcr","photo":null,"group":"main","names":[["1910-10-01","大埔（大埔滘）","Tai Po"],["1966-01-01","大埔滘","Tai Po Kau"]]},{"id":"OTP","zh":"大埔墟（舊站）","en":"Tai Po Market · old station","lon":114.1647,"lat":22.4473,"start":"1910-10-01","end":"1983-05-02","dx":-25,"dy":-4,"note":"1910年初為旗站，1913年建成中式站舍。1983年由南面新站取代；舊址成為香港鐵路博物館。","source":"kcr","photo":null,"group":"main","names":[]},{"id":"FAN","zh":"粉嶺","en":"Fanling","lon":114.1385,"lat":22.4922,"start":"1910-10-01","end":"","dx":26,"dy":10,"note":"1910年通車站。沙頭角窄軌支線從此向東北分出；和合石支線則在粉嶺以南的主線分岔。","source":"kcr","photo":"54697011","group":"main","names":[]},{"id":"SHS","zh":"上水","en":"Sheung Shui","lon":114.1279,"lat":22.5012,"start":"1913-01-01","end":"","dx":-24,"dy":20,"note":"1913年增設停靠站。現時北行列車分往羅湖及落馬洲。","source":"kcr","photo":"27039873","group":"main","names":[]},{"id":"LOW","zh":"羅湖","en":"Lo Wu","lon":114.1133,"lat":22.5283,"start":"1949-10-14","end":"","dx":24,"dy":-12,"note":"鐵路自1910年已到羅湖邊界；1949年增設為需在邊界轉接的終點站。早期地圖以邊界端點表示，不倒填成1910年的客運站。","source":"kcr","photo":"118387945","group":"main","names":[]},{"id":"UNI","zh":"大學","en":"University","lon":114.2101,"lat":22.4134,"start":"1956-09-24","end":"","dx":26,"dy":-13,"note":"1956年以馬料水站之名啟用。依中大當年校刊，1967年1月1日正式改稱大學站。","source":"cuhk","photo":"10682019","group":"main","names":[["1956-09-24","馬料水","Ma Liu Shui"],["1967-01-01","大學","University"]]},{"id":"HUH","zh":"紅磡","en":"Hung Hom","lon":114.1816,"lat":22.3028,"start":"1975-11-30","end":"","dx":26,"dy":-6,"note":"1975年啟用的新九龍總站，1998年改稱紅磡。2009年東鐵南端回到此站，2022年再延伸過海。","source":"huh","photo":"4900568","group":"main","names":[["1975-11-30","九龍（紅磡）","Kowloon · Hung Hom"],["1998-06-22","紅磡","Hung Hom"]]},{"id":"RAC","zh":"馬場","en":"Racecourse","lon":114.2031,"lat":22.4003,"start":"1978-10-07","end":"","dx":30,"dy":6,"note":"1978年隨沙田馬場投入服務。屬特殊服務支線，並非所有列車停靠。","source":"kcr","photo":"118387943","group":"race","names":[]},{"id":"KOT","zh":"九龍塘","en":"Kowloon Tong","lon":114.1797,"lat":22.3371,"start":"1982-05-06","end":"","dx":24,"dy":1,"note":"1982年首階段電氣化時增設，接駁地鐵觀塘綫。照片為站內標準站名字樣，並非毛筆書法。","source":"kcr","photo":"366052","group":"main","names":[]},{"id":"TAW","zh":"大圍","en":"Tai Wai","lon":114.1789,"lat":22.3727,"start":"1983-08-15","end":"","dx":-24,"dy":3,"note":"1983年先設臨時站，後建永久站。2004年起可接駁馬鞍山鐵路，現接駁屯馬綫。","source":"modern","photo":"85723328","group":"main","names":[]},{"id":"TAP","zh":"大埔墟","en":"Tai Po Market","lon":114.1704,"lat":22.4446,"start":"1983-05-02","end":"","dx":28,"dy":6,"note":"1983年啟用的新站，位置在舊大埔墟站以南。照片保留實際站內指示牌字樣。","source":"kcr","photo":"4356240","group":"main","names":[]},{"id":"FOT","zh":"火炭","en":"Fo Tan","lon":114.1932,"lat":22.3953,"start":"1985-02-15","end":"","dx":-25,"dy":-5,"note":"1985年增設，晚於全線電氣化；普通列車經火炭，部分特殊服務改經馬場支線。","source":"fo","photo":"9970970","group":"main","names":[]},{"id":"TWO","zh":"太和","en":"Tai Wo","lon":114.1613,"lat":22.4509,"start":"1989-05-09","end":"","dx":-25,"dy":-5,"note":"1989年加入大埔區的車站網絡，位於大埔墟與粉嶺之間。","source":"modern","photo":"4604839","group":"main","names":[]},{"id":"ETS","zh":"尖東","en":"East Tsim Sha Tsui","lon":114.1738,"lat":22.2955,"start":"2004-10-24","end":"2009-08-16","dx":-24,"dy":19,"note":"2004–2009年是東鐵南端站。2009年改屬西鐵，現屬屯馬綫；從本圖東鐵路線消失並不表示車站停用。","source":"tst","photo":null,"group":"main","names":[]},{"id":"LMC","zh":"落馬洲","en":"Lok Ma Chau","lon":114.0656,"lat":22.5149,"start":"2007-08-15","end":"","dx":-24,"dy":-16,"note":"2007年8月支線開通，早於同年12月營運合併；因此會先在九廣品牌的地圖上出現。","source":"kcr","photo":null,"group":"main","names":[]},{"id":"EXC","zh":"會展","en":"Exhibition Centre","lon":114.1755,"lat":22.2822,"start":"2022-05-15","end":"","dx":28,"dy":18,"note":"2022年東鐵綫過海段的新車站，位於灣仔北。","source":"cross","photo":"118019888","group":"main","names":[]},{"id":"ADM","zh":"金鐘","en":"Admiralty","lon":114.1651,"lat":22.2794,"start":"2022-05-15","end":"","dx":-24,"dy":33,"note":"金鐘地鐵站早於1979年已啟用；本圖以2022年加入東鐵綫為出現時間。","source":"cross","photo":"140616401","group":"main","names":[]},{"id":"WHS","zh":"和合石","en":"Wo Hop Shek","lon":114.142,"lat":22.4774,"start":"1950-09-11","end":"1983-04-11","dx":-35,"dy":10,"note":"服務和合石墳場，曾運送棺木及在清明、重陽運送掃墓乘客。最後一次清明服務在1983年4月10日；支線在粉嶺以南向南分岔，不通往沙頭角。","source":"whs","photo":null,"group":"whs","names":[]},{"id":"LYT","zh":"龍躍頭","en":"Lung Yeuk Tau","lon":114.15,"lat":22.5025,"start":"1912-04-01","end":"1928-04-01","dx":-30,"dy":-12,"note":"沙頭角窄軌支線的主要站點。圖中位置為依史料整理的概略位置。","source":"stk","photo":null,"group":"stk","names":[]},{"id":"HLG","zh":"孔嶺","en":"Hung Leng","lon":114.164532,"lat":22.51175,"start":"1912-04-01","end":"1928-04-01","dx":17,"dy":23,"note":"沙頭角窄軌支線的主要站點。現存舊站建築；歷史文獻亦見「洪嶺」。","source":"stk","photo":null,"group":"stk","names":[]},{"id":"WOH","zh":"禾坑","en":"Wo Hang","lon":114.194823,"lat":22.528817,"start":"1912-04-01","end":"1928-04-01","dx":-22,"dy":-16,"note":"沙頭角窄軌支線的主要站點。圖中位置為依史料整理的概略位置。","source":"stk","photo":null,"group":"stk","names":[]},{"id":"SCA","zh":"石涌凹","en":"Shek Chung Au","lon":114.212069,"lat":22.538968,"start":"1912-04-01","end":"1928-04-01","dx":24,"dy":16,"note":"沙頭角窄軌支線的主要站點。圖中位置為依史料整理的概略位置。","source":"stk","photo":null,"group":"stk","names":[]},{"id":"STK","zh":"沙頭角","en":"Sha Tau Kok","lon":114.22526,"lat":22.54587,"start":"1912-04-01","end":"1928-04-01","dx":27,"dy":-12,"note":"沙頭角窄軌支線的主要站點。圖中位置為依史料整理的概略位置。","source":"stk","photo":null,"group":"stk","names":[]}],"events":[{"date":"1910-10-01","title":"英段通車","note":"尖沙咀至羅湖的鐵路通車，七個早期客運站與現代站序不同。","source":"kcr"},{"date":"1912-04-01","title":"沙頭角支線全通","note":"粉嶺至沙頭角的610毫米窄軌鐵路全線投入服務。","source":"stk"},{"date":"1916-12-31","title":"總站與鄉郊支線","note":"九龍永久總站全面啟用；沙頭角支線增設停靠點。","source":"stk"},{"date":"1925-12-31","title":"啟德飛行場","note":"早期啟德飛行場出現，尚非後來伸入海灣的13/31跑道。","source":"cad"},{"date":"1928-04-01","title":"沙頭角支線停用","note":"公路競爭後，窄軌支線退役。可勾選舊線查看其走廊。","source":"stk"},{"date":"1946-12-31","title":"戰後修復","note":"1941–1945年戰事及佔領造成中斷與損毀，此截面呈現戰後走廊，並非戰時班次圖。","source":"kcr"},{"date":"1950-12-31","title":"和合石支線","note":"通往墳場的短支線投入服務；羅湖已成邊界客運終點。","source":"whs"},{"date":"1958-12-31","title":"馬料水與新跑道","note":"馬料水站已啟用；啟德伸入九龍灣的新跑道於1958年投入服務。","source":"runway"},{"date":"1967-01-01","title":"馬料水改名大學","note":"以中大1966年校刊公告為準，從本日起使用大學站之名。","source":"cuhk"},{"date":"1975-11-30","title":"九龍總站遷紅磡","note":"尖沙咀總站退出服務，新九龍總站在紅磡啟用。","source":"kcr"},{"date":"1978-10-07","title":"馬場支線","note":"特殊服務站接駁新啟用的沙田馬場。","source":"kcr"},{"date":"1982-05-06","title":"首階段電氣化","note":"九龍至沙田先行電氣化，九龍塘站加入。","source":"kcr"},{"date":"1983-04-09","title":"和合石告別前夕","note":"仍可見和合石支線、舊大埔墟及大埔滘站；翌日為和合石最後一次清明服務。","source":"whs"},{"date":"1983-08-31","title":"全線電氣化","note":"新大埔墟及大圍出現；舊大埔墟、大埔滘及和合石退出營運。火炭站此時尚未啟用。","source":"kcr"},{"date":"1985-02-15","title":"火炭站","note":"火炭加入電氣化後的車站網絡。","source":"fo"},{"date":"1989-05-09","title":"太和站","note":"大埔北面的太和站投入服務。","source":"modern"},{"date":"1996-12-31","title":"啟德仍在營運","note":"1996年的香港機場仍是啟德；赤鱲角新機場正興建。","source":"cad"},{"date":"1998-07-05","title":"啟德最後營運日","note":"啟德尚在服務；赤鱲角等待翌日接棒。","source":"airport"},{"date":"1998-07-06","title":"機場西移","note":"香港國際機場在赤鱲角啟用，啟德轉為舊址。","source":"airport"},{"date":"2004-10-24","title":"東鐵延至尖東","note":"東鐵從紅磡伸延至尖東，恢復服務尖沙咀一帶。","source":"tst"},{"date":"2007-08-15","title":"落馬洲支線","note":"新分支在九廣營運時期啟用，北端形成兩個終點。","source":"kcr"},{"date":"2007-12-02","title":"兩鐵營運合併","note":"營運品牌改為港鐵；旺角站改稱旺角東。","source":"merger"},{"date":"2009-08-16","title":"尖東改屬西鐵","note":"東鐵南端回到紅磡；尖東繼續服務，但改由西鐵營運。","source":"tst"},{"date":"2022-05-15","title":"東鐵過海","note":"會展與金鐘加入，主線跨越維多利亞港。","source":"cross"},{"date":"2026-09-16","title":"今日東鐵","note":"16個站，包括馬場特殊服務站及羅湖、落馬洲兩個分支終點。","source":"mtr"}],"sources":{"kcr":{"title":"九鐵：歷史里程碑","url":"https://www.kcrc.com/tc/about-kcrc/history.html"},"stk":{"title":"沙頭角支線：車站及停靠點","url":"https://en.wikipedia.org/wiki/Sha_Tau_Kok_Branch"},"whs":{"title":"和合石支線：運作及停用","url":"https://zh.wikipedia.org/wiki/和合石支線"},"modern":{"title":"香港工業史：九廣鐵路現代化","url":"https://industrialhistoryhk.org/kowloon-canton-railway-british-section-modernisation/"},"cuhk":{"title":"中大校刊：大學站於1967年1月1日改名","url":"https://www.iso.cuhk.edu.hk/images/publication/archive/bulletin/201302s/html5/files/assets/common/downloads/bulletin202001_en.pdf"},"merger":{"title":"港鐵：2007年12月2日營運合併","url":"https://www.mtr.com.hk/en/corporate/overview/profile_index.html"},"mtr":{"title":"港鐵：現行車站名單","url":"https://www.mtr.com.hk/en/customer/services/system_map.html"},"cad":{"title":"民航處：啟德機場1925–1998","url":"https://www.cad.gov.hk/english/kaitak.html"},"runway":{"title":"民航處：1958年13/31跑道啟用","url":"https://www.cad.gov.hk/reports/CADLink/Issue75.pdf"},"airport":{"title":"機管局：赤鱲角機場1998年7月6日啟用","url":"https://www.hongkongairport.com/en/the-airport/hkia-at-a-glance/fact-figures.page"},"calligraphy":{"title":"港鐵：站名書法的故事","url":"https://www.mtr.com.hk/en/corporate/publications/mtr-calligraphy.html"},"type":{"title":"港鐵：標準字體設計","url":"https://www.mtr.com.hk/en/corporate/publications/mtr-typeface-design.html"},"land":{"title":"Natural Earth：公有領域底圖","url":"https://www.naturalearthdata.com/about/terms-of-use/"},"fo":{"title":"火炭站：1985年啟用","url":"https://en.wikipedia.org/wiki/Fo_Tan_station"},"tst":{"title":"尖東站：2004年東鐵延伸及2009年改屬西鐵","url":"https://en.wikipedia.org/wiki/East_Tsim_Sha_Tsui_station"},"huh":{"title":"紅磡站：站名及歷史","url":"https://en.wikipedia.org/wiki/Hung_Hom_station"},"cross":{"title":"港鐵：東鐵綫過海段","url":"https://www.mtr.com.hk/en/corporate/projects/shatin_central_link.html"}},"photos":{"366052":{"src":"../img/rail-history/366052.jpg","title":"MTR Kowloon Tong station (sign).jpg","source":"https://commons.wikimedia.org/wiki/File:MTR_Kowloon_Tong_station_(sign).jpg","author":"No machine-readable author provided. Carlsmith assumed (based on copyright claims).","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","date":"12 October 2005 (according to Exif data)","note":"Wikimedia縮圖；未裁切或調色。"},"4356240":{"src":"../img/rail-history/4356240.jpg","title":"TaiPoMarketStation.jpg","source":"https://commons.wikimedia.org/wiki/File:TaiPoMarketStation.jpg","author":"華德禹","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","date":"2008-07-11","note":"Wikimedia縮圖；未裁切或調色。"},"4604839":{"src":"../img/rail-history/4604839.jpg","title":"Tai Wo Station Platform 200808.jpg","source":"https://commons.wikimedia.org/wiki/File:Tai_Wo_Station_Platform_200808.jpg","author":"WiNG","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0","date":"2008-08-18","note":"Wikimedia縮圖；未裁切或調色。"},"4900568":{"src":"../img/rail-history/4900568.jpg","title":"Hung Hom Station name.jpg","source":"https://commons.wikimedia.org/wiki/File:Hung_Hom_Station_name.jpg","author":"User:Yingwai0708","license":"Public domain","licenseUrl":"https://commons.wikimedia.org/wiki/Commons:Public_domain","date":"2008-09-20","note":"Wikimedia縮圖；未裁切或調色。"},"9970970":{"src":"../img/rail-history/9970970.jpg","title":"火炭站1.JPG","source":"https://commons.wikimedia.org/wiki/File:%E7%81%AB%E7%82%AD%E7%AB%991.JPG","author":"Qwer132477","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","date":"來源未載拍攝日期","note":"Wikimedia縮圖；未裁切或調色。"},"9971001":{"src":"../img/rail-history/9971001.jpg","title":"旺角東.JPG","source":"https://commons.wikimedia.org/wiki/File:%E6%97%BA%E8%A7%92%E6%9D%B1.JPG","author":"Qwer132477","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","date":"來源未載拍攝日期","note":"Wikimedia縮圖；未裁切或調色。"},"10682019":{"src":"../img/rail-history/10682019.jpg","title":"University Station 02.jpg","source":"https://commons.wikimedia.org/wiki/File:University_Station_02.jpg","author":"Qwer132477","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","date":"2010-06-18","note":"Wikimedia縮圖；未裁切或調色。"},"27039873":{"src":"../img/rail-history/27039873.jpg","title":"Sheung Shui Station 2013 07 part4.JPG","source":"https://commons.wikimedia.org/wiki/File:Sheung_Shui_Station_2013_07_part4.JPG","author":"Qwer132477","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","date":"2013-07-02 10:26:02","note":"Wikimedia縮圖；未裁切或調色。"},"34949567":{"src":"../img/rail-history/34949567.jpg","title":"Tai Wai KCR Sign.JPG","source":"https://commons.wikimedia.org/wiki/File:Tai_Wai_KCR_Sign.JPG","author":"Bourquie at English Wikipedia","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","date":"12 May 2007 (original upload date)","note":"Wikimedia縮圖；未裁切或調色。"},"39605571":{"src":"../img/rail-history/39605571.jpg","title":"Shatin 027.jpg","source":"https://commons.wikimedia.org/wiki/File:Shatin_027.jpg","author":"K.C. Tang at English Wikipedia","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","date":"28 July 2005 (according to Exif data)","note":"Wikimedia縮圖；未裁切或調色。"},"54697011":{"src":"../img/rail-history/54697011.jpg","title":"HK FL 粉嶺站 Fanling Station sign December 2017 Lnv2.jpg","source":"https://commons.wikimedia.org/wiki/File:HK_FL_%E7%B2%89%E5%B6%BA%E7%AB%99_Fanling_Station_sign_December_2017_Lnv2.jpg","author":"Lingeeposallrs","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","date":"2017-01-02 13:46:51","note":"Wikimedia縮圖；未裁切或調色。"},"85723328":{"src":"../img/rail-history/85723328.jpg","title":"TAW sign 2.jpg","source":"https://commons.wikimedia.org/wiki/File:TAW_sign_2.jpg","author":"Normal Player GL","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","date":"2019-11-03 15:06:32","note":"Wikimedia縮圖；未裁切或調色。"},"106439348":{"src":"../img/rail-history/106439348.jpg","title":"Racecourse Station 2021 06 part2.jpg","source":"https://commons.wikimedia.org/wiki/File:Racecourse_Station_2021_06_part2.jpg","author":"Qwer132477","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","date":"2021-06-06 12:12:39","note":"Wikimedia縮圖；未裁切或調色。"},"108539458":{"src":"../img/rail-history/108539458.jpg","title":"HK MTR 東鐵綫 East Rail Line 沙田站 Shatin Station name sign August 2021 SSG 01.jpg","source":"https://commons.wikimedia.org/wiki/File:HK_MTR_%E6%9D%B1%E9%90%B5%E7%B6%AB_East_Rail_Line_%E6%B2%99%E7%94%B0%E7%AB%99_Shatin_Station_name_sign_August_2021_SSG_01.jpg","author":"GAIYusk LSMAKS","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","date":"2021-08-11 17:45:54","note":"Wikimedia縮圖；未裁切或調色。"},"118019830":{"src":"../img/rail-history/118019830.jpg","title":"Exhibition Centre Station platform 1 15-05-2022(10).jpg","source":"https://commons.wikimedia.org/wiki/File:Exhibition_Centre_Station_platform_1_15-05-2022(10).jpg","author":"LN9267","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","date":"2022-05-15 10:59:33","note":"Wikimedia縮圖；未裁切或調色。"},"118019888":{"src":"../img/rail-history/118019888.jpg","title":"Exhibition Centre Station platform 1 15-05-2022.jpg","source":"https://commons.wikimedia.org/wiki/File:Exhibition_Centre_Station_platform_1_15-05-2022.jpg","author":"LN9267","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","date":"2022-05-15 10:57:44","note":"Wikimedia縮圖；未裁切或調色。"},"118387943":{"src":"../img/rail-history/118387943.jpg","title":"Exhibition Centre Station East Rail Line History Exhibition (Racecourse Station).jpg","source":"https://commons.wikimedia.org/wiki/File:Exhibition_Centre_Station_East_Rail_Line_History_Exhibition_(Racecourse_Station).jpg","author":"Nv7801","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","date":"2022-05-27 16:11:43","note":"Wikimedia縮圖；未裁切或調色。"},"118387945":{"src":"../img/rail-history/118387945.jpg","title":"Exhibition Centre Station East Rail Line History Exhibition (Lo Wu Station).jpg","source":"https://commons.wikimedia.org/wiki/File:Exhibition_Centre_Station_East_Rail_Line_History_Exhibition_(Lo_Wu_Station).jpg","author":"Nv7801","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","date":"2022-05-27 16:16:14","note":"Wikimedia縮圖；未裁切或調色。"},"140616401":{"src":"../img/rail-history/140616401.jpg","title":"HK Admiralty MTR Station platform name sign November 2023 R12S.jpg","source":"https://commons.wikimedia.org/wiki/File:HK_Admiralty_MTR_Station_platform_name_sign_November_2023_R12S.jpg","author":"GRSIATEOM RIOUADOW","license":"CC0","licenseUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2023-11-11 10:19:08","note":"Wikimedia縮圖；未裁切或調色。"},"147038140":{"src":"../img/rail-history/147038140.jpg","title":"HK MTR Admiralty Station platform name sign blue wall March 2024 R12S.jpg","source":"https://commons.wikimedia.org/wiki/File:HK_MTR_Admiralty_Station_platform_name_sign_blue_wall_March_2024_R12S.jpg","author":"TWCarter U4100","license":"CC0","licenseUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-04-01 14:25:58","note":"Wikimedia縮圖；未裁切或調色。"}}}
+    </script>
+    <script>
+      (() => {
+        "use strict";
+        const D = JSON.parse(document.getElementById("rail-data").textContent),
+          $ = (id) => document.getElementById(id),
+          NS = "http://www.w3.org/2000/svg";
+        const svg = $("map"),
+          byId = Object.fromEntries(D.stations.map((s) => [s.id, s]));
+        let index = D.events.length - 1,
+          selected = "ADM",
+          view = { x: 0, y: 0, w: 1000, h: 716 },
+          date = D.events[index].date;
+        const pt = (lon, lat) => [((lon - 113.83) / 0.65) * 1000, ((22.59 - lat) / 0.43) * 716];
+        function el(name, attrs = {}, text) {
+          const n = document.createElementNS(NS, name);
+          Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+          if (text !== undefined) n.textContent = text;
+          return n;
+        }
+        function active(s) {
+          return s.start <= date && (!s.end || date < s.end);
+        }
+        function name(s) {
+          let r = { zh: s.zh, en: s.en };
+          for (const [d, zh, en] of s.names) if (d <= date) r = { zh, en };
+          return r;
+        }
+        function retired(s) {
+          return s.end && s.end <= date;
+        }
+        function sourceLink(key, label) {
+          const a = document.createElement("a");
+          a.href = D.sources[key].url;
+          a.textContent = label || D.sources[key].title;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          return a;
+        }
+        function drawLine(coords, kind = "", ghost = false) {
+          if (coords.length < 2) return;
+          const points = coords.map((p) => pt(...p).join(",")).join(" ");
+          if (!ghost) $("routes").append(el("polyline", { points, class: "rail-under" }));
+          $("routes").append(el("polyline", { points, class: `rail ${kind} ${ghost ? "ghost" : ""}` }));
+        }
+        function connect(ids, kind = "", ghost = false) {
+          drawLine(
+            ids.map((id) => [byId[id].lon, byId[id].lat]),
+            kind,
+            ghost
+          );
+        }
+        function lineMain() {
+          let ids =
+            date < "1975-11-30"
+              ? ["KOW", "HU0", "MKK"]
+              : date < "2004-10-24"
+                ? ["HUH", "MKK"]
+                : date < "2009-08-16"
+                  ? ["ETS", "HUH", "MKK"]
+                  : date < "2022-05-15"
+                    ? ["HUH", "MKK"]
+                    : ["ADM", "EXC", "HUH", "MKK"];
+          ids.push("KOT", "TAW", "SHT", "FOT", "UNI", "TPK", "OTP", "TAP", "TWO", "WHS-JUNCTION", "FAN", "SHS", "LOW");
+          let coords = [];
+          for (const id of ids) {
+            if (id === "WHS-JUNCTION") {
+              coords.push([114.1405, 22.4878]);
+              continue;
+            }
+            const s = byId[id];
+            if (active(s)) coords.push([s.lon, s.lat]);
+          }
+          // Generalized coastal alignment north of Ma Liu Shui; not a track survey.
+          const uniIndex = coords.findIndex((c) => c[0] === byId.UNI.lon && c[1] === byId.UNI.lat);
+          if (uniIndex >= 0) coords.splice(uniIndex + 1, 0, [114.207, 22.424], [114.194, 22.432]);
+          if (date < "1949-10-14") coords.push([114.1133, 22.5283]);
+          drawLine(coords);
+          if (active(byId.LMC)) connect(["SHS", "LMC"]);
+          if (active(byId.RAC)) connect(["SHT", "RAC", "UNI"], "race");
+        }
+        const stk = ["FAN", "LYT", "HLG", "WOH", "SCA", "STK"];
+        function whs(ghost) {
+          drawLine(
+            [
+              [114.1405, 22.4878],
+              [114.1388, 22.4835],
+              [114.14, 22.479],
+              [114.142, 22.4774],
+            ],
+            "whs",
+            ghost
+          );
+        }
+        function landmark(lon, lat, text, airport = false, dx = 12, dy = -10) {
+          const [x, y] = pt(lon, lat),
+            g = el("g", { class: `landmark ${airport ? "airport" : ""}`, transform: `translate(${x} ${y})` });
+          g.append(el("circle", { r: airport ? 6 : 3, class: "point" }), el("text", { x: dx, y: dy }, text));
+          $("landmarks").append(g);
+        }
+        function runway(a, b, inactive = false) {
+          const [x1, y1] = pt(...a),
+            [x2, y2] = pt(...b);
+          $("landmarks").append(el("line", { x1, y1, x2, y2, class: `airport-runway ${inactive ? "inactive" : ""}` }));
+        }
+        function geography() {
+          $("landmarks").replaceChildren();
+          $("region-labels").replaceChildren();
+          for (const [txt, lon, lat] of [
+            ["新 界", 114.03, 22.42],
+            ["九 龍", 114.13, 22.337],
+            ["香 港 島", 114.22, 22.245],
+            ["大 嶼 山", 113.965, 22.24],
+            ["維多利亞港", 114.29, 22.285],
+            ["吐露港", 114.26, 22.445],
+            ["深 圳", 114.04, 22.56],
+            ["西 貢", 114.34, 22.4],
+          ]) {
+            const [x, y] = pt(lon, lat);
+            $("region-labels").append(el("text", { x, y, class: "region" }, txt));
+          }
+          landmark(114.15, 22.275, "中環", false, -58, 10);
+          landmark(114.187, 22.353, "獅子山", false, -52, -12);
+          const note = $("airport-summary");
+          note.replaceChildren();
+          const strong = document.createElement("strong");
+          strong.textContent = "機場與城市地標";
+          note.append(strong);
+          if (date < "1925-01-01") {
+            landmark(114.198, 22.328, "啟德尚未建立", true, 18, 4);
+            landmark(113.94, 22.305, "赤鱲角 · 島嶼", false, -90, -10);
+            note.append("此時沒有啟德機場，也沒有赤鱲角香港國際機場。機場尚未建立的位置只作方位參考。");
+          } else if (date < "1998-07-06") {
+            landmark(114.198, 22.328, date < "1958-01-01" ? "啟德飛行場" : "啟德機場", true, 22, 3);
+            if (date >= "1958-01-01") runway([114.196, 22.324], [114.218, 22.306]);
+            if (date >= "1992-01-01") landmark(113.92, 22.312, "赤鱲角新機場 · 興建中", true, -90, -15);
+            else landmark(113.94, 22.305, "赤鱲角 · 島嶼", false, -90, -10);
+            note.append(
+              date < "1958-01-01"
+                ? "1925年起是啟德早期飛行場；1958年伸入九龍灣的新跑道尚未啟用。"
+                : "啟德機場仍在營運。1958年新跑道投入服務；1996年也仍使用啟德，直至1998年7月6日由赤鱲角接替。"
+            );
+          } else {
+            landmark(113.92, 22.312, "香港國際機場 · 赤鱲角", true, -100, -18);
+            runway([113.895, 22.315], [113.943, 22.307]);
+            landmark(114.198, 22.328, "啟德舊機場址", true, 24, 4);
+            runway([114.196, 22.324], [114.218, 22.306], true);
+            note.append("1998年7月6日起，民航機場移至赤鱲角；啟德標記代表舊址。跑道符號僅為方位提示，不表示當年全部跑道配置。");
+          }
+        }
+        function render() {
+          date = D.events[index].date;
+          const event = D.events[index],
+            mtr = date >= "2007-12-02";
+          document.documentElement.style.setProperty("--rail", mtr ? "#3196cb" : "#b14335");
+          $("year").textContent = date.slice(0, 4);
+          $("timeline").value = index;
+          $("timeline").setAttribute("aria-valuetext", `${date} ${event.title}`);
+          $("era-select").value = index;
+          $("previous").disabled = index === 0;
+          $("next").disabled = index === D.events.length - 1;
+          $("event").replaceChildren();
+          const b = document.createElement("strong");
+          b.textContent = event.title;
+          $("event").append(b, document.createTextNode(event.note + " "), sourceLink(event.source, "史料 ↗"));
+          $("brand-logo").src = mtr ? "../img/rail-history/mtr-logo.svg" : "../img/rail-history/56423264.svg";
+          $("brand-logo").alt = mtr ? "港鐵標誌" : "九廣鐵路標誌（時期識別）";
+          $("brand-name").textContent = mtr ? "港鐵" : "九廣鐵路";
+          $("brand-era").textContent = mtr ? "東鐵綫" : date < "1983-01-01" ? "英段 · 歷史時期識別" : "九廣東鐵";
+          $("rail-label").textContent = mtr ? "東鐵綫" : "九廣鐵路英段／東鐵";
+          $("routes").replaceChildren();
+          $("stations").replaceChildren();
+          lineMain();
+          const ghost = $("show-retired").checked;
+          if (active(byId.STK)) connect(stk, "stk");
+          else if (ghost && retired(byId.STK)) connect(stk, "stk", true);
+          if (active(byId.WHS)) whs(false);
+          else if (ghost && retired(byId.WHS)) whs(true);
+          if (ghost && date >= "1975-11-30") connect(["KOW", "HU0", "MKK"], "", true);
+          if (ghost && date >= "1983-05-02") connect(["UNI", "TPK", "OTP", "FAN"], "", true);
+          if (ghost && date >= "2009-08-16") connect(["ETS", "HUH"], "", true);
+          const visible = D.stations.filter((s) => active(s) || (ghost && retired(s)));
+          $("station-select").replaceChildren();
+          for (const s of visible) {
+            const n = name(s),
+              [x, y] = pt(s.lon, s.lat),
+              isOld = !active(s),
+              g = el("g", {
+                class: `station ${s.group !== "main" ? "branch" : ""} ${isOld ? "ghost" : ""}`,
+                "data-id": s.id,
+                transform: `translate(${x} ${y})`,
+                tabindex: 0,
+                role: "button",
+                "aria-label": n.zh + (isOld ? "，已退出本線" : ""),
+                "aria-pressed": "false",
+              });
+            g.append(
+              el("circle", { r: 15, class: "hit" }),
+              el("path", { d: `M0,0 L${s.dx},${s.dy}`, class: "leader" }),
+              el("circle", { r: 5.5, class: "stop" }),
+              el("text", { x: s.dx, y: s.dy, "text-anchor": s.dx < 0 ? "end" : "start" }, n.zh)
+            );
+            $("stations").append(g);
+            const o = document.createElement("option");
+            o.value = s.id;
+            o.textContent = n.zh + (isOld ? " · 舊站／舊線" : "");
+            $("station-select").append(o);
+          }
+          if (date < "1949-10-14") {
+            const [x, y] = pt(114.1133, 22.5283);
+            $("stations").append(
+              el("circle", { cx: x, cy: y, r: 3, fill: "#567380" }),
+              el("text", { x: x - 12, y: y - 14, "text-anchor": "end", class: "bound" }, "羅湖邊界 · 非客運站")
+            );
+          }
+          $("station-label").textContent = `探索車站 · ${visible.filter(active).length} 個在本線服務的站點`;
+          if (!visible.some((s) => s.id === selected)) selected = visible[0]?.id;
+          geography();
+          if (selected) activate(selected, false);
+          for (const [id, end, label] of [
+            ["STK", "1928-04-01", "stk-state"],
+            ["WHS", "1983-04-11", "whs-state"],
+          ])
+            $(label).textContent = active(byId[id]) ? "此截面：營運中" : date < byId[id].start ? "此截面：尚未通車" : "此截面：已停用";
+        }
+        function activate(id, pan = true) {
+          const s = byId[id];
+          if (!s) return;
+          selected = id;
+          const n = name(s);
+          $("station-select").value = id;
+          $("station-name").textContent = n.zh;
+          $("station-english").textContent = n.en;
+          $("station-status").textContent = active(s)
+            ? s.group === "main"
+              ? "所選年代 · 本線車站"
+              : "所選年代 · 支線車站"
+            : "所選年代 · 已退出本線";
+          $("station-period").textContent = `本線服務：${s.start.slice(0, 4)}—${s.end ? s.end.slice(0, 4) : "今"}`;
+          $("station-note").textContent = s.note;
+          const source = D.sources[s.source];
+          $("station-source").href = source.url;
+          const photo = D.photos[s.photo];
+          $("photo").hidden = !photo;
+          $("no-photo").hidden = !!photo;
+          if (photo) {
+            $("station-photo").src = photo.src;
+            $("station-photo").alt = `${s.zh}站名字樣或站內場景；${photo.date}`;
+            $("photo-link").href = photo.source;
+            const exhibit = ["118387943", "118387945"].includes(s.photo);
+            $("photo-context").textContent =
+              `${exhibit ? "2022年會展站歷史展牆中的站名影像；並非當年現場。" : "本站站名／站內照片；不代表所選歷史年代。"} 拍攝日期：${photo.date}`;
+            $("photo-credit").replaceChildren(document.createTextNode(`${photo.author} · `));
+            const a = document.createElement("a");
+            a.href = photo.licenseUrl;
+            a.textContent = photo.license;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            $("photo-credit").append(a, document.createTextNode(" · " + photo.note));
+          }
+          document.querySelectorAll(".station").forEach((g) => {
+            g.classList.toggle("selected", g.dataset.id === id);
+            g.setAttribute("aria-pressed", String(g.dataset.id === id));
+          });
+          if (pan) {
+            const [x, y] = pt(s.lon, s.lat);
+            if (x < view.x + 30 || x > view.x + view.w - 30 || y < view.y + 30 || y > view.y + view.h - 30) {
+              view.x = x - view.w / 2;
+              view.y = y - view.h / 2;
+              paint();
+            }
+          }
+        }
+        function paint() {
+          svg.style.setProperty("--label-scale", Math.max(0.3, Math.min(1, view.w / 650)));
+          view.x = Math.max(-150, Math.min(1150 - view.w, view.x));
+          view.y = Math.max(-100, Math.min(850 - view.h, view.y));
+          svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+        }
+        function zoom(f, cx = view.x + view.w / 2, cy = view.y + view.h / 2) {
+          const w = Math.max(110, Math.min(1200, view.w * f)),
+            ratio = w / view.w;
+          view.x = cx - (cx - view.x) * ratio;
+          view.y = cy - (cy - view.y) * ratio;
+          view.w = w;
+          view.h *= ratio;
+          paint();
+        }
+        function local(x, y) {
+          return new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
+        }
+        function era(i) {
+          index = Math.max(0, Math.min(D.events.length - 1, Number(i)));
+          render();
+        }
+        D.events.forEach((e, i) => {
+          const o = document.createElement("option");
+          o.value = i;
+          o.textContent = `${e.date} · ${e.title}`;
+          $("era-select").append(o);
+        });
+        $("timeline").addEventListener("input", (e) => era(e.target.value));
+        $("era-select").onchange = (e) => era(e.target.value);
+        $("previous").onclick = () => era(index - 1);
+        $("next").onclick = () => era(index + 1);
+        $("show-retired").onchange = render;
+        $("station-select").onchange = () => activate($("station-select").value);
+        $("zoom-in").onclick = () => zoom(0.8);
+        $("zoom-out").onclick = () => zoom(1.25);
+        $("reset").onclick = () => {
+          view = { x: 0, y: 0, w: 1000, h: 716 };
+          paint();
+        };
+        $("rail-view").onclick = () => {
+          view = { x: 370, y: 20, w: 420, h: 610 };
+          paint();
+        };
+        $("focus-stk").onclick = () => {
+          era(D.events.findIndex((e) => e.date === "1916-12-31"));
+          view = { x: 420, y: 30, w: 300, h: 220 };
+          paint();
+          activate("HLG", false);
+        };
+        $("focus-whs").onclick = () => {
+          era(D.events.findIndex((e) => e.date === "1958-12-31"));
+          view = { x: 415, y: 115, w: 125, h: 140 };
+          paint();
+          activate("WHS", false);
+        };
+        const pointers = new Map();
+        let moved = false;
+        svg.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            const p = local(e.clientX, e.clientY);
+            zoom(e.deltaY > 0 ? 1.12 : 0.89, p.x, p.y);
+          },
+          { passive: false }
+        );
+        svg.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0) return;
+          if (!pointers.size) moved = false;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          svg.setPointerCapture(e.pointerId);
+          svg.classList.add("dragging");
+        });
+        svg.addEventListener("pointermove", (e) => {
+          if (!pointers.has(e.pointerId)) return;
+          const old = pointers.get(e.pointerId),
+            next = { x: e.clientX, y: e.clientY };
+          if (Math.hypot(next.x - old.x, next.y - old.y) > 2) moved = true;
+          if (pointers.size === 2) {
+            const other = [...pointers.entries()].find(([id]) => id !== e.pointerId)[1];
+            const a = Math.hypot(old.x - other.x, old.y - other.y),
+              b = Math.hypot(next.x - other.x, next.y - other.y);
+            if (a && b) {
+              const c = local((next.x + other.x) / 2, (next.y + other.y) / 2);
+              zoom(a / b, c.x, c.y);
+            }
+          } else {
+            const a = local(old.x, old.y),
+              b = local(next.x, next.y);
+            view.x += a.x - b.x;
+            view.y += a.y - b.y;
+            paint();
+          }
+          pointers.set(e.pointerId, next);
+        });
+        function release(e) {
+          pointers.delete(e.pointerId);
+          if (!pointers.size) svg.classList.remove("dragging");
+        }
+        svg.addEventListener("pointerup", (e) => {
+          if (!moved) {
+            const g = document.elementFromPoint(e.clientX, e.clientY)?.closest(".station");
+            if (g) activate(g.dataset.id);
+          }
+          release(e);
+        });
+        svg.addEventListener("pointercancel", release);
+        svg.addEventListener("lostpointercapture", release);
+        svg.addEventListener("keydown", (e) => {
+          const g = e.target.closest(".station");
+          if (g && ["Enter", " "].includes(e.key)) {
+            e.preventDefault();
+            activate(g.dataset.id);
+            return;
+          }
+          if (e.target !== svg) return;
+          const step = view.w * 0.08;
+          if (e.key === "ArrowLeft") view.x -= step;
+          else if (e.key === "ArrowRight") view.x += step;
+          else if (e.key === "ArrowUp") view.y -= step;
+          else if (e.key === "ArrowDown") view.y += step;
+          else if (["+", "="].includes(e.key)) zoom(0.8);
+          else if (e.key === "-") zoom(1.25);
+          else if (e.key === "0") view = { x: 0, y: 0, w: 1000, h: 716 };
+          else return;
+          e.preventDefault();
+          paint();
+        });
+        Object.entries(D.sources).forEach(([k]) => {
+          const li = document.createElement("li");
+          li.append(sourceLink(k));
+          $("source-list").append(li);
+        });
+        render();
+        new ResizeObserver(() => {
+          if (parent !== window) parent.postMessage({ type: "rail-history-height", height: document.body.scrollHeight }, location.origin);
+        }).observe(document.body);
+      })();
+    </script>
+  </body>
+</html>
