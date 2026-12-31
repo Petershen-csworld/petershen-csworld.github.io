@@ -256,6 +256,55 @@
         stroke-width: 2.5;
         opacity: 0.7;
       }
+      .train-car {
+        fill: #fbf7eb;
+        stroke: #173c4a;
+        stroke-width: 1.6;
+        stroke-linejoin: round;
+      }
+      .train-window {
+        fill: #4d8290;
+        stroke: #173c4a;
+        stroke-width: 0.8;
+      }
+      .train-wheel {
+        fill: #173c4a;
+      }
+      .train-steam .train-car {
+        fill: #6e5140;
+        stroke: #382c27;
+      }
+      .train-diesel .train-car {
+        fill: #d9d9cb;
+        stroke: #5b5145;
+      }
+      .train-mlr .train-car {
+        fill: #d9ddd9;
+        stroke: #59666a;
+      }
+      .train-sp1900 .train-car {
+        fill: #d5e7e9;
+        stroke: #214d61;
+      }
+      .train-sp1900 .train-stripe {
+        fill: #b7433b;
+      }
+      .train-current .train-car {
+        fill: #e9f4f5;
+        stroke: #216c8e;
+      }
+      .train-current .train-stripe {
+        fill: #28a0c9;
+      }
+      .train-name {
+        font-size: 12px;
+        font-weight: 700;
+        fill: #173c4a;
+        paint-order: stroke;
+        stroke: #fff;
+        stroke-width: 3px;
+        stroke-linejoin: round;
+      }
       .station {
         cursor: pointer;
       }
@@ -762,10 +811,11 @@
             <g id="landmarks"></g>
             <g id="routes"></g>
             <g id="stations"></g>
+            <g id="trains" aria-hidden="true"></g>
           </svg>
           <div class="tools">
             <button id="zoom-in" aria-label="放大地圖">＋</button><button id="zoom-out" aria-label="縮小地圖">−</button
-            ><button id="reset">全港與機場</button><button id="rail-view">鐵路沿線</button>
+            ><button id="reset">全港與機場</button><button id="rail-view">鐵路沿線</button><button id="train-toggle" aria-pressed="false">播放列車動畫</button>
           </div>
           <div class="map-bottom">
             <span>拖曳／雙指縮放 · 點選車站 · 海岸為現代概略基準</span>
@@ -865,6 +915,7 @@
           byId = Object.fromEntries(D.stations.map((s) => [s.id, s]));
         let index = D.events.length - 1,
           selected = "ADM",
+          trainRunning = !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
           view = { x: 0, y: 0, w: 1000, h: 716 },
           date = D.events[index].date;
         const pt = (lon, lat) => [((lon - 113.83) / 0.65) * 1000, ((22.59 - lat) / 0.43) * 716];
@@ -906,6 +957,64 @@
             ghost
           );
         }
+        function drawTrain(coords) {
+          const layer = $("trains");
+          layer.replaceChildren();
+          if (coords.length < 2) return;
+          let type, label;
+          if (date < "1955-01-01") [type, label] = ["steam", "蒸汽列車"];
+          else if (date < "1983-07-15") [type, label] = ["diesel", date < "1982-05-06" ? "柴油列車" : "分段電氣化 · 柴油／電動"];
+          else if (date < "2001-09-04") [type, label] = ["mlr", "電動通勤列車 · 後期翻新為 MLR"];
+          else if (date < "2021-02-06") [type, label] = ["sp1900", "SP1900 · 千九"];
+          else [type, label] = ["current", "R-Train · 九卡"];
+          const points = coords.map((p) => pt(...p));
+          const path = points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+          const group = el("g", { class: `train train-${type}`, role: "img", "aria-label": `${label}沿東鐵主線行駛` });
+          group.append(el("title", {}, `${label}（示意車身，非按比例）`));
+          const car = (x, width = 12) => {
+            group.append(
+              el("rect", { x, y: -5, width, height: 9, rx: 2, class: "train-car" }),
+              el("rect", { x: x + 2, y: -3.5, width: Math.max(2, width - 5), height: 3, rx: 0.7, class: "train-window" }),
+              el("circle", { cx: x + 3, cy: 5, r: 1.7, class: "train-wheel" }),
+              el("circle", { cx: x + width - 3, cy: 5, r: 1.7, class: "train-wheel" })
+            );
+          };
+          if (type === "steam") {
+            car(-37, 13);
+            car(-22, 13);
+            group.append(
+              el("path", { d: "M-7,-5 H8 Q12,-5 13,-1 L16,4 H-8 Z", class: "train-car" }),
+              el("rect", { x: -4, y: -10, width: 4, height: 6, rx: 1, class: "train-car" }),
+              el("rect", { x: 8, y: -11, width: 3, height: 7, rx: 0.5, class: "train-car" }),
+              el("circle", { cx: -2, cy: 5, r: 2, class: "train-wheel" }),
+              el("circle", { cx: 9, cy: 5, r: 2, class: "train-wheel" })
+            );
+          } else if (type === "diesel") {
+            car(-35);
+            car(-21);
+            group.append(el("path", { d: "M-7,-5 H7 L13,0 V4 H-7 Z", class: "train-car" }));
+            group.append(el("rect", { x: -2, y: -3.5, width: 6, height: 3, rx: 0.7, class: "train-window" }));
+            group.append(el("circle", { cx: -3, cy: 5, r: 1.7, class: "train-wheel" }), el("circle", { cx: 9, cy: 5, r: 1.7, class: "train-wheel" }));
+          } else {
+            car(-23);
+            car(-9);
+            car(5);
+            group.append(el("path", { d: "M5,-5 H13 Q20,-5 21,0 V4 H5 Z", class: "train-car" }));
+            group.append(el("rect", { x: 10, y: -3.5, width: 6, height: 3, rx: 0.7, class: "train-window" }));
+            group.append(el("rect", { x: -22, y: 2.7, width: 40, height: 1.5, class: "train-stripe" }));
+            group.append(el("circle", { cx: -18, cy: 5, r: 1.7, class: "train-wheel" }), el("circle", { cx: -5, cy: 5, r: 1.7, class: "train-wheel" }), el("circle", { cx: 8, cy: 5, r: 1.7, class: "train-wheel" }), el("circle", { cx: 17, cy: 5, r: 1.7, class: "train-wheel" }));
+          }
+          group.append(el("text", { x: 0, y: -11, "text-anchor": "middle", class: "train-name" }, label));
+          const motion = el("animateMotion", { class: "train-motion", path, dur: "18s", repeatCount: "indefinite", rotate: "auto", begin: "indefinite" });
+          group.append(motion);
+          layer.append(group);
+          const [x, y] = points[0];
+          group.setAttribute("transform", `translate(${x} ${y})`);
+          if (trainRunning) requestAnimationFrame(() => motion.beginElement());
+          $("train-toggle").textContent = trainRunning ? "暫停列車動畫" : "播放列車動畫";
+          $("train-toggle").setAttribute("aria-pressed", String(trainRunning));
+          $("train-toggle").setAttribute("aria-label", trainRunning ? `暫停${label}動畫` : `播放${label}動畫`);
+        }
         function lineMain() {
           let ids =
             date < "1975-11-30"
@@ -934,6 +1043,7 @@
           drawLine(coords);
           if (active(byId.LMC)) connect(["SHS", "LMC"]);
           if (active(byId.RAC)) connect(["SHT", "RAC", "UNI"], "race");
+          return coords;
         }
         const stk = ["FAN", "LYT", "HLG", "WOH", "SCA", "STK"];
         function whs(ghost) {
@@ -1026,7 +1136,8 @@
           $("rail-label").textContent = mtr ? "東鐵綫" : "九廣鐵路英段／東鐵";
           $("routes").replaceChildren();
           $("stations").replaceChildren();
-          lineMain();
+          const mainCoords = lineMain();
+          drawTrain(mainCoords);
           const ghost = $("show-retired").checked;
           if (active(byId.STK)) connect(stk, "stk");
           else if (ghost && retired(byId.STK)) connect(stk, "stk", true);
@@ -1158,6 +1269,10 @@
         $("timeline").addEventListener("input", (e) => era(e.target.value));
         $("era-select").onchange = (e) => era(e.target.value);
         $("previous").onclick = () => era(index - 1);
+        $("train-toggle").onclick = () => {
+          trainRunning = !trainRunning;
+          render();
+        };
         $("next").onclick = () => era(index + 1);
         $("show-retired").onchange = render;
         $("station-select").onchange = () => activate($("station-select").value);
